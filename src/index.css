@@ -235,6 +235,7 @@
   position: absolute; left: max(4vw, 18px, env(safe-area-inset-left)); right: 18px; bottom: calc(84px + env(safe-area-inset-bottom));
   display: flex; align-items: center; gap: 18px; text-align: left; color: #fff; cursor: pointer; font-family: var(--font-sans);
 }
+@media (max-width: 767px) { .cinema-play { bottom: calc(116px + env(safe-area-inset-bottom)); } } /* clear of the round Quote button */
 @media (min-width: 768px) { .cinema-play { bottom: 6vh; gap: 28px; } }
 
 /* ---------- sliding portfolio ---------- */
