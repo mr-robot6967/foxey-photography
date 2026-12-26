@@ -1,0 +1,137 @@
+{
+  "bride-evening": {
+    "file": "bride-evening.jpg",
+    "w": 933,
+    "h": 1400,
+    "widths": [
+      480,
+      800,
+      933
+    ]
+  },
+  "bride-gold-saree": {
+    "file": "bride-gold-saree.jpg",
+    "w": 1400,
+    "h": 933,
+    "widths": [
+      480,
+      800,
+      1200,
+      1400
+    ]
+  },
+  "bride-portrait": {
+    "file": "bride-portrait.jpg",
+    "w": 933,
+    "h": 1400,
+    "widths": [
+      480,
+      800,
+      933
+    ]
+  },
+  "garland": {
+    "file": "garland.jpg",
+    "w": 933,
+    "h": 1400,
+    "widths": [
+      480,
+      800,
+      933
+    ]
+  },
+  "groom-muhurtham": {
+    "file": "groom-muhurtham.jpg",
+    "w": 1051,
+    "h": 1400,
+    "widths": [
+      480,
+      800,
+      1051
+    ]
+  },
+  "jeelakarra-bellam": {
+    "file": "jeelakarra-bellam.jpg",
+    "w": 1400,
+    "h": 933,
+    "widths": [
+      480,
+      800,
+      1200,
+      1400
+    ]
+  },
+  "prewedding-beach": {
+    "file": "prewedding-beach.jpg",
+    "w": 933,
+    "h": 1400,
+    "widths": [
+      480,
+      800,
+      933
+    ]
+  },
+  "prewedding-temple": {
+    "file": "prewedding-temple.jpg",
+    "w": 1400,
+    "h": 933,
+    "widths": [
+      480,
+      800,
+      1200,
+      1400
+    ]
+  },
+  "reception-entry": {
+    "file": "reception-entry.jpg",
+    "w": 1400,
+    "h": 933,
+    "widths": [
+      480,
+      800,
+      1200,
+      1400
+    ]
+  },
+  "reception-stage": {
+    "file": "reception-stage.jpg",
+    "w": 1051,
+    "h": 1400,
+    "widths": [
+      480,
+      800,
+      1051
+    ]
+  },
+  "saptapadi": {
+    "file": "saptapadi.jpg",
+    "w": 933,
+    "h": 1400,
+    "widths": [
+      480,
+      800,
+      933
+    ]
+  },
+  "talambralu": {
+    "file": "talambralu.jpg",
+    "w": 933,
+    "h": 1400,
+    "widths": [
+      480,
+      800,
+      933
+    ]
+  },
+  "wedding-night-walk": {
+    "file": "wedding-night-walk.jpg",
+    "w": 1900,
+    "h": 1426,
+    "widths": [
+      480,
+      800,
+      1200,
+      1900
+    ]
+  }
+}

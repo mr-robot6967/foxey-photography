@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+    --destructive-foreground: var(--color-red-700);
+    --info: var(--color-blue-500);
+    --info-foreground: var(--color-blue-700);
+    --success: var(--color-emerald-500);
+    --success-foreground: var(--color-emerald-700);
+    --warning: var(--color-amber-500);
+    --warning-foreground: var(--color-amber-700);
+    --accent: --alpha(var(--color-black) / 4%);
+    --accent-foreground: var(--color-neutral-800);
+    --background: var(--color-white);
+    --border: --alpha(var(--color-black) / 8%);
+    --card: var(--color-white);
+    --card-foreground: var(--color-neutral-800);
+    --destructive: var(--color-red-500);
+    --foreground: var(--color-neutral-800);
+    --input: --alpha(var(--color-black) / 10%);
+    --muted: --alpha(var(--color-black) / 4%);
+    --muted-foreground: color-mix(in srgb, var(--color-neutral-500) 90%, var(--color-black));
+    --popover: var(--color-white);
+    --popover-foreground: var(--color-neutral-800);
+    --primary: var(--color-neutral-800);
+    --primary-foreground: var(--color-neutral-50);
+    --ring: var(--color-neutral-400);
+    --secondary: --alpha(var(--color-black) / 4%);
+    --secondary-foreground: var(--color-neutral-800);
+}
+
+.dark {
+    --destructive-foreground: var(--color-red-400);
+    --info: var(--color-blue-500);
+    --info-foreground: var(--color-blue-400);
+    --success: var(--color-emerald-500);
+    --success-foreground: var(--color-emerald-400);
+    --warning: var(--color-amber-500);
+    --warning-foreground: var(--color-amber-400);
+    --accent: --alpha(var(--color-white) / 4%);
+    --accent-foreground: var(--color-neutral-100);
+    --background: color-mix(in srgb, var(--color-neutral-950) 95%, var(--color-white));
+    --border: --alpha(var(--color-white) / 6%);
+    --card: color-mix(in srgb, var(--background) 98%, var(--color-white));
+    --card-foreground: var(--color-neutral-100);
+    --destructive: color-mix(in srgb, var(--color-red-500) 90%, var(--color-white));
+    --foreground: var(--color-neutral-100);
+    --input: --alpha(var(--color-white) / 8%);
+    --muted: --alpha(var(--color-white) / 4%);
+    --muted-foreground: color-mix(in srgb, var(--color-neutral-500) 90%, var(--color-white));
+    --popover: color-mix(in srgb, var(--background) 98%, var(--color-white));
+    --popover-foreground: var(--color-neutral-100);
+    --primary: var(--color-neutral-100);
+    --primary-foreground: var(--color-neutral-800);
+    --ring: var(--color-neutral-500);
+    --secondary: --alpha(var(--color-white) / 4%);
+    --secondary-foreground: var(--color-neutral-100);
+}
+
+@theme inline {
+    --color-destructive-foreground: var(--destructive-foreground);
+    --color-info: var(--info);
+    --color-info-foreground: var(--info-foreground);
+    --color-success: var(--success);
+    --color-success-foreground: var(--success-foreground);
+    --color-warning: var(--warning);
+    --color-warning-foreground: var(--warning-foreground);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-ring: var(--ring);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-input: var(--input);
+    --color-foreground: var(--foreground);
+    --color-destructive: var(--destructive);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-border: var(--border);
+    --color-background: var(--background);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+}
+
+/* ---------- Foxey brand ---------- */
+@theme {
+  --color-bg: #0f0c0d;
+  --color-panel: #1b1617;
+  --color-line: #33292a;
+  --color-ink: #f5efe6;
+  --color-soft: #c9bdb2;
+  --color-red: #e8553d;
+  --color-blush: #e3b3a7;
+  --color-gold: #e9b44c;
+  --font-sans: Manrope, system-ui, sans-serif;
+  --font-heading: "Cormorant Garamond", Georgia, serif;
+  --font-script: "Pinyon Script", cursive;
+}
+
+/* coss ui tokens tuned to the brand (dark page) */
+.dark {
+  --background: #0f0c0d;
+  --foreground: #f5efe6;
+  --card: #1b1617;
+  --popover: #1b1617;
+  --popover-foreground: #f5efe6;
+  --primary: #e8553d;
+  --primary-foreground: #ffffff;
+  --ring: #e9b44c;
+}
+
+/* the ivory contact card uses light tokens with the Fairy Knots maroon */
+.dark .light-scope {
+  --accent: --alpha(var(--color-black) / 4%);
+  --accent-foreground: #1a1314;
+  --background: #fffaf3;
+  --border: #cdbfb2;
+  --card: #fffaf3;
+  --foreground: #1a1314;
+  --input: #cdbfb2;
+  --muted: --alpha(var(--color-black) / 4%);
+  --muted-foreground: #6a5a57;
+  --popover: #fffaf3;
+  --popover-foreground: #1a1314;
+  --primary: #7a1733;
+  --primary-foreground: #ffffff;
+  --ring: #9b6b2f;
+  --secondary: --alpha(var(--color-black) / 4%);
+  --secondary-foreground: #1a1314;
+  color: #1a1314;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body { background: var(--color-bg); color: var(--color-ink); font: 16px/1.6 var(--font-sans); overflow-x: clip; }
+  h1, h2, h3 { font-family: var(--font-heading); }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--color-gold); outline-offset: 2px; }
+}
+
+@utility wrap { max-width: 1240px; margin-inline: auto; padding-inline: max(4vw, 16px); }
+@utility band { padding-block: clamp(40px, 6vw, 96px); }
+
+/* hero photo slowly drifts */
+.kenburns { animation: kenburns 22s ease-in-out infinite alternate; transform-origin: 60% 40%; }
+@keyframes kenburns { from { scale: 1.04; } to { scale: 1.14; } }
+
+/* scroll cue dot */
+.scrollcue { animation: cue 1.8s ease-in-out infinite; }
+@keyframes cue { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(18px); opacity: 0; } 100% { opacity: 0; } }
+
+.films { scrollbar-width: thin; scrollbar-color: #5a4a4b transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .kenburns, .scrollcue { animation: none; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}
+
+/* form fields on the ivory card: clean cream fields */
+.light-scope [data-slot=input-control],
+.light-scope [data-slot=textarea-control],
+.light-scope [data-slot=select-trigger],
+.light-scope [data-slot=number-field-group] { background-color: #fffaf3 !important; }

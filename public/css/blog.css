@@ -1,0 +1,56 @@
+/* Shared styles for the blog and other extra pages. Matches the look of the home page. */
+:root{color-scheme:dark;--bg:#0f0c0d;--panel:#1b1617;--line:#33292a;--ink:#f5efe6;--soft:#c9bdb2;--red:#c9402a;--blush:#e3b3a7;--gold:#e9b44c}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Jost,system-ui,sans-serif}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1,h2,h3{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:500;line-height:1.1;margin:0}
+h1{font-size:clamp(38px,6vw,64px)}
+h2{font-size:clamp(28px,3.6vw,40px);margin-top:1.6em}
+h3{font-size:clamp(22px,2.4vw,28px);margin-top:1.4em}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(4vw,18px,env(safe-area-inset-left));padding-right:max(4vw,18px,env(safe-area-inset-right))}
+.narrow{max-width:760px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:999px;font-weight:700;text-decoration:none;border:1px solid var(--ink);font-size:15px}
+.btn.fill{background:var(--red);border-color:var(--red);color:#fff}
+
+header{position:sticky;top:0;z-index:5;background:rgba(15,12,13,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Bodoni Moda",serif;font-size:clamp(19px,5.4vw,24px);line-height:1;font-weight:600;white-space:nowrap;min-height:44px}
+.logo svg{width:28px;height:28px;flex:none}
+nav{display:flex;gap:18px;margin-left:auto}
+nav a{text-decoration:none;color:var(--soft);font-size:15px;padding:10px 0}
+nav a:hover,nav a[aria-current]{color:var(--ink)}
+@media(max-width:760px){nav{display:none}header .btn{margin-left:auto;white-space:nowrap}header .wrap{gap:10px}header .btn{padding:0 14px}}@media(max-width:359px){.logo{font-size:17px;gap:6px}.logo svg{width:22px;height:22px}}
+
+.intro{padding-block:clamp(36px,6vw,72px) 24px}
+.intro p{color:var(--soft);margin-top:12px;max-width:36em}
+
+/* blog list */
+.posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:18px;padding-bottom:64px}
+.card{background:var(--panel);border-radius:22px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column}
+.card img{aspect-ratio:3/2;width:100%;object-fit:cover}
+.card div{padding:20px 22px 24px;display:grid;gap:8px}
+.card h2{font-size:28px;margin:0}
+.card p{color:var(--soft);font-size:15px;margin:0}
+.meta{color:var(--blush);font-size:14px;font-weight:700}
+.empty{background:var(--panel);border-radius:22px;padding:32px;color:var(--soft)}
+
+/* single post */
+article{padding-bottom:56px}
+article .cover{border-radius:22px;width:100%;aspect-ratio:16/9;object-fit:cover;margin:28px 0}
+article p,article li{color:#e4dad0}
+article figure{margin:28px 0}
+article figcaption{color:var(--soft);font-size:14px;margin-top:8px}
+article figure img{border-radius:16px}
+.cta{background:var(--ink);color:#1a1314;border-radius:22px;padding:28px;margin-top:40px;display:grid;gap:14px}
+.cta p{color:#4a3d3b!important;margin:0}
+.cta .btn{justify-self:start}
+
+.social{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.social a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);color:var(--soft)}
+.social a:hover{color:var(--ink);border-color:var(--soft)}
+.social svg{width:20px;height:20px}
+footer{padding-block:40px;color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}

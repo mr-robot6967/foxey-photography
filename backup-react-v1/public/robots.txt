@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /blog/_template/
+
+Sitemap: https://foxeyphotography.com/sitemap.xml

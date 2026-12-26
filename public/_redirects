@@ -1,0 +1,5 @@
+# Printed QR codes (see print/README.md). Each scan lands on the home page, tagged
+# so Cloudflare Web Analytics can count where visitors came from.
+/qr        /?utm_source=print&utm_medium=qr&utm_campaign=general   302
+/qr/card   /?utm_source=print&utm_medium=qr&utm_campaign=card      302
+/qr/album  /?utm_source=print&utm_medium=qr&utm_campaign=album     302
