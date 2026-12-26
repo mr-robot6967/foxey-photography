@@ -1,7 +1,7 @@
 {
   // Hosting on Cloudflare: `npm run build`, then `wrangler deploy`
   "name": "foxeyphotography",
-  "account_id": "51262ed9dda51509843e989921f55e48",
+  "account_id": "ec2dcc69dbff937b1b040478578b7d61",
   "compatibility_date": "2026-12-16",
   "workers_dev": true,
   "routes": [
