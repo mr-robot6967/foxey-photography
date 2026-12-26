@@ -8,5 +8,12 @@
     { "pattern": "foxeyphotography.com", "custom_domain": true },
     { "pattern": "www.foxeyphotography.com", "custom_domain": true }
   ],
-  "assets": { "directory": "./dist", "not_found_handling": "404-page" }
+  // pages come straight from ./dist; only /api/* runs worker/index.ts (save-the-date emails, off until TURNSTILE_SECRET is set)
+  "main": "worker/index.ts",
+  "assets": { "directory": "./dist", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": ["/api/*"] },
+  "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["gift@foxeyphotography.com"] }],
+  "ratelimits": [
+    { "name": "PER_VISITOR", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } },
+    { "name": "PER_ADDRESS", "namespace_id": "1002", "simple": { "limit": 1, "period": 60 } }
+  ]
 }

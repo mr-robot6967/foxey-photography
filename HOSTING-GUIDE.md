@@ -51,3 +51,16 @@ The blog is at `/blog/`. Each post is its own folder.
 
 **Later, if editing HTML gets tiresome:** you can add a simple admin page (e.g. Decap CMS or Pages CMS)
 so posts are written in a web editor like a Word document. Ask when you're ready.
+
+## Save-the-date emails (built, switched off)
+
+The "Email it to me" box is hidden until these are done. Sending to any address needs the Cloudflare Workers Paid plan ($5 a month, 3,000 emails included).
+
+1. The account owner upgrades: Cloudflare, Compute, Workers plans, Paid.
+2. Turn on sending for foxeyphotography.com: Compute, Email Service, Email Sending, Onboard Domain. It adds its own DNS records; the website records stay as they are.
+3. Make a Turnstile widget for foxeyphotography.com and www.foxeyphotography.com. It gives a public site key and a secret key.
+4. Save the secret: `wrangler secret put TURNSTILE_SECRET` and paste it there. Never put it in a file.
+5. Put the public site key in `.env.production` as `VITE_TURNSTILE_KEY=...`, then `npm run build` and `wrangler deploy`.
+
+To switch it off, remove the site key, then build and deploy again.
+Emails come from gift@foxeyphotography.com, and replies go to foxeyphotography@gmail.com. The words are in `worker/email.ts`.

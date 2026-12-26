@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { DownloadIcon, Share2Icon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import SendCard from '@/components/SendCard'
 import { SocialIcon } from '@/components/SocialIcon'
 import { pickDate } from '@/lib/shoot'
 import { useT } from '@/lib/i18n'
@@ -107,7 +108,7 @@ export default function SaveTheDate() {
         {/* on phones: heading, then the card, then the form; on computers the card sits beside */}
         <div className="contents md:grid md:content-start md:gap-5">
           <div>
-            <p className="ps-1.5 font-script text-[34px] leading-none text-gold">{t('Just engaged?')}</p>
+            <p className="ps-1.5 font-script text-[34px] leading-none text-gold">{t('A small gift for you')}</p>
             <h2 id="std-title" className="mt-2 text-[clamp(38px,5.4vw,64px)] leading-[1.02] font-semibold">{t('Make your save-the-date')}</h2>
             <p className="mt-3 max-w-[32em] text-[17px] text-soft">{t('Type your names and day. Your card is ready in seconds to send to the family group or post on Instagram. It’s free.')}</p>
           </div>
@@ -123,6 +124,7 @@ export default function SaveTheDate() {
               : <Button render={<a href={`https://wa.me/?text=${encodeURIComponent(text)}`} target="_blank" rel="noopener" />} className={`${btn} border-ember! bg-ember! text-[#1a1012]! hover:bg-[#e6c07a]!`}><SocialIcon kind="wa" className="size-5" /> {t('Send on WhatsApp')}</Button>}
             <Button variant="outline" onClick={download} className={`${btn} border-ink/50! bg-transparent! text-ink! hover:bg-white/8!`}><DownloadIcon className="size-5" /> {t('Download card')}</Button>
           </div>
+          <SendCard a={a} b={b} date={date} place={place} />
           {date && <p className="order-2 text-[15px] text-soft md:order-none">{t('Need a photographer for {d}?', { d: longDate(date) })} <a href="#contact" className="font-bold text-ink underline underline-offset-4">{t('Ask if we’re free')}</a></p>}
         </div>
         <canvas ref={canvas} width={W} height={H} role="img" aria-label={`Save-the-date card preview: ${text}`}
