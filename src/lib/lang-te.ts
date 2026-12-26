@@ -126,5 +126,6 @@ const dict: Record<string, string> = {
   'The delivery time is agreed in your package before the shoot, so ask us if you need something by a certain date.': 'డెలివరీ సమయం షూట్‌కు ముందే మీ ప్యాకేజీలో నిర్ణయిస్తాం. ఏదైనా ఒక తేదీలోపు కావాలంటే మాకు చెప్పండి.',
   'Where are you based?': 'మీరు ఎక్కడ ఉన్నారు?',
   'In Visakhapatnam (Vizag), Andhra Pradesh. We also travel across India and abroad.': 'ఆంధ్రప్రదేశ్‌లోని విశాఖపట్నంలో. భారతదేశమంతటా, విదేశాలకు కూడా వస్తాం.',
+  'Watch with sound': 'సౌండ్‌తో చూడండి',
 }
 export default dict

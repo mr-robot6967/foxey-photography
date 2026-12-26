@@ -229,7 +229,8 @@
 .date-check [data-slot=input-control] { min-height: 48px; background: var(--color-bg) !important; border-color: #7d6b66; }
 
 .cinema { background: var(--color-bg); font-family: var(--font-heading); }
-.cinema img { object-position: 60% 50%; }
+/* zooming from the top keeps the face inside the small opening frame */
+.cinema img { object-position: 45% 50%; transform-origin: 50% 0; }
 .cinema-play {
   position: absolute; left: max(4vw, 18px, env(safe-area-inset-left)); right: 18px; bottom: calc(84px + env(safe-area-inset-bottom));
   display: flex; align-items: center; gap: 18px; text-align: left; color: #fff; cursor: pointer; font-family: var(--font-sans);
@@ -305,7 +306,6 @@
 /* on the small films, our label makes way for the preview */
 .film > .film-shade, .film > .film-shade + span { transition: opacity .4s; }
 .film-preview[data-playing] ~ .film-shade, .film-preview[data-playing] ~ .film-shade + span { opacity: 0; }
-.cinema .film-preview[data-playing] ~ .film-shade { opacity: 1; }
 .cinema .film-preview iframe { width: max(100%, 177.8vh); height: max(100%, 56.25vw); }
 
 /* ---------- gold reading thread under the menu ---------- */

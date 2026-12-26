@@ -5,7 +5,7 @@ import AnimatedContent from '@/components/AnimatedContent'
 import AccordionGallery from '@/components/AccordionGallery'
 import SpotlightCard from '@/components/SpotlightCard'
 import PhotoSlider from '@/components/PhotoSlider'
-import FilmPreview, { useRest } from '@/components/FilmPreview'
+import FilmPreview, { useNear, useRest } from '@/components/FilmPreview'
 import Knot from '@/components/Knot'
 import DateCheck from '@/components/DateCheck'
 import ScrollExpand from '@/components/ScrollExpand'
@@ -230,28 +230,32 @@ function Heading({ title, children, light }: { title: string; children?: ReactNo
 }
 
 /* ---------- one film, grown to fill the screen as you scroll (React Bits ScrollExpand) ---------- */
-function Cinema({ film, phone, onPlay }: { film: Film; phone: boolean; onPlay: (f: Film) => void }) {
-  const { resting, stop, handlers } = useRest()
+function Cinema({ film, phone, paused, onPlay }: { film: Film; phone: boolean; paused: boolean; onPlay: (f: Film) => void }) {
+  const t = useT()
+  const { ref, near } = useNear<HTMLDivElement>()
   return (
-    <ScrollExpand useWindowScroll src={`https://i.ytimg.com/vi/${film.id}/maxresdefault.jpg`} alt=""
-      startWidth={phone ? 82 : 46} startHeight={phone ? 34 : 50} startRadius={6} mediaZoom={1.25}
-      scrollDistance={phone ? 0.7 : 0.9} holdDistance={0.25} smoothing={0.06} overlayScrim={0.8} className="cinema">
-      <div className="absolute inset-0" {...handlers}>
-        <div className="absolute inset-0 cursor-pointer" data-cursor="Play" onClick={() => { stop(); onPlay(film) }}>
-          {resting && <FilmPreview id={film.id} />}
-          <span className="film-shade" />
+    <div ref={ref}>
+      {/* the silent preview plays by itself; the photo shows until it starts, or if it can't */}
+      <ScrollExpand useWindowScroll src={`https://i.ytimg.com/vi/${film.id}/maxres1.jpg`} alt=""
+        startWidth={phone ? 82 : 46} startHeight={phone ? 34 : 50} startRadius={6} mediaZoom={1.25}
+        scrollDistance={phone ? 0.7 : 0.9} holdDistance={0.25} smoothing={0.06} overlayScrim={0.35} className="cinema"
+        backdrop={near && !paused && <FilmPreview id={film.id} loop settle={4000} />}>
+        <div className="absolute inset-0">
+          <div className="absolute inset-0 cursor-pointer" data-cursor="Play" onClick={() => onPlay(film)}>
+            <span className="film-shade" />
+          </div>
+          <button type="button" onClick={() => onPlay(film)} className="cinema-play group" aria-label={`Play ${film.t}, ${film.d}, with sound`}>
+            <span className="grid size-16 flex-none place-items-center rounded-full bg-ink text-[#1a1314] transition-[background-color,color,transform] duration-300 group-hover:scale-110 group-hover:bg-ember group-hover:text-[#1a1012] md:size-24">
+              <PlayIcon className="ms-1 size-7 fill-current md:size-10" />
+            </span>
+            <span>
+              <span className="block font-heading text-[clamp(32px,6vw,84px)] leading-none font-semibold">{film.t}</span>
+              <span className="mt-1.5 block text-lg">{t('Watch with sound')}</span>
+            </span>
+          </button>
         </div>
-      <button type="button" onClick={() => { stop(); onPlay(film) }} className="cinema-play group" aria-label={`Play ${film.t}, ${film.d}`}>
-        <span className="grid size-16 flex-none place-items-center rounded-full bg-ink text-[#1a1314] transition-[background-color,color,transform] duration-300 group-hover:scale-110 group-hover:bg-ember group-hover:text-[#1a1012] md:size-24">
-          <PlayIcon className="ms-1 size-7 fill-current md:size-10" />
-        </span>
-        <span>
-          <span className="block font-heading text-[clamp(32px,6vw,84px)] leading-none font-semibold">{film.t}</span>
-          <span className="mt-1.5 block text-lg">{film.d}</span>
-        </span>
-      </button>
-      </div>
-    </ScrollExpand>
+      </ScrollExpand>
+    </div>
   )
 }
 
@@ -408,7 +412,7 @@ function Page() {
           </Suspense>
         </div>
 
-        <Cinema film={FILMS[0]} phone={phone} onPlay={play} />
+        <Cinema film={FILMS[0]} phone={phone} paused={!!playing} onPlay={play} />
 
         {/* ---- films ---- */}
         <section id="films" className="band overflow-hidden">
