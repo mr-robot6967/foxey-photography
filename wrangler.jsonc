@@ -3,7 +3,7 @@
   "name": "foxeyphotography",
   "account_id": "ec2dcc69dbff937b1b040478578b7d61",
   "compatibility_date": "2026-12-16",
-  "workers_dev": true,
+  "workers_dev": false,
   "routes": [
     { "pattern": "foxeyphotography.com", "custom_domain": true },
     { "pattern": "www.foxeyphotography.com", "custom_domain": true }
