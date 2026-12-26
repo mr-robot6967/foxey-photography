@@ -67,8 +67,8 @@ In a browser signed in to **foxeyphotography@gmail.com only**:
 On the Mac, in the project folder:
 
 6. `wrangler secret put GMAIL_KEY`, then paste the code. `wrangler secret put GMAIL_URL`, then paste the address. Never put them in a file or a chat.
-7. Make a Turnstile widget for foxeyphotography.com and www.foxeyphotography.com, and save its secret with `wrangler secret put TURNSTILE_SECRET`.
-8. Put its public site key in `.env.production` as `VITE_TURNSTILE_KEY=...`, then `npm run build` and `wrangler deploy`.
+7. The Turnstile check "Foxey save-the-date" is already made and its secret saved.
+8. Set `EMAIL_CARDS` to `true` in `src/data.ts`, then `npm run build` and `wrangler deploy`.
 
-To switch it off, remove the site key, build and deploy; or archive the deployment in the Google script.
+To switch it off, set `EMAIL_CARDS` to `false`, build and deploy; or archive the deployment in the Google script.
 The words are in `worker/email.ts`. If the Google script itself changes, use Deploy, Manage deployments, Edit, New version, so the address stays the same.

@@ -3,11 +3,12 @@ import { MailIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { SocialIcon } from '@/components/SocialIcon'
+import { EMAIL_CARDS, TURNSTILE_KEY } from '@/data'
 import { cardDate, cleanName, cleanPlace, goodDate, goodEmail, whatsappNumber } from '@/lib/card-rules'
 import { useT } from '@/lib/i18n'
 
-/** Public Turnstile key. Without it the email box stays hidden (see "Save-the-date emails" in HOSTING-GUIDE.md). */
-const KEY: string = import.meta.env.VITE_TURNSTILE_KEY || ''
+/** Empty while emails are off, which hides the email box. The env value is only for local tests. */
+const KEY: string = import.meta.env.VITE_TURNSTILE_KEY || (EMAIL_CARDS ? TURNSTILE_KEY : '')
 type Turnstile = { render(el: HTMLElement, o: object): string; remove(id: string): void }
 const turnstile = () => (window as { turnstile?: Turnstile }).turnstile
 
