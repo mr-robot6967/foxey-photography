@@ -159,5 +159,6 @@ const dict: Record<string, string> = {
   'Sent! Look in your inbox, and in spam just in case.': 'పంపాం! ఇన్‌బాక్స్ చూడండి, స్పామ్ కూడా చూడండి.',
   'We’ve just sent one. Please wait a minute and try again.': 'ఇప్పుడే ఒకటి పంపాం. ఒక నిమిషం ఆగి మళ్లీ ప్రయత్నించండి.',
   'The email didn’t go through. Please try again, or use WhatsApp.': 'ఈమెయిల్ వెళ్లలేదు. మళ్లీ ప్రయత్నించండి లేదా వాట్సాప్ వాడండి.',
+  'The email comes from our Gmail, which keeps a copy. We won’t add you to any list.': 'ఈమెయిల్ మా జీమెయిల్ నుంచి వస్తుంది, దాని కాపీ అక్కడ ఉంటుంది. మిమ్మల్ని ఏ జాబితాలోనూ చేర్చము.',
 }
 export default dict

@@ -76,7 +76,7 @@ export default function SendCard({ a, b, date, place }: { a: string; b: string; 
         <Button type="submit" variant="outline" disabled={busy} className={btn}><MailIcon className="size-5" /> {t('Email it to me')}</Button>
         <div ref={box} className="sm:col-span-2 empty:hidden" />
       </form>}
-      <p role="status" className={`text-[15px] ${note?.bad ? 'text-blush' : 'text-soft'}`}>{t(note?.text ?? 'We don’t keep your details or add you to any list.')}</p>
+      <p role="status" className={`text-[15px] ${note?.bad ? 'text-blush' : 'text-soft'}`}>{t(note?.text ?? (KEY ? 'The email comes from our Gmail, which keeps a copy. We won’t add you to any list.' : 'We don’t keep your details or add you to any list.'))}</p>
     </div>
   )
 }

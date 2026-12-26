@@ -54,13 +54,21 @@ so posts are written in a web editor like a Word document. Ask when you're ready
 
 ## Save-the-date emails (built, switched off)
 
-The "Email it to me" box is hidden until these are done. Sending to any address needs the Cloudflare Workers Paid plan ($5 a month, 3,000 emails included).
+Cards are sent free from foxeyphotography@gmail.com, up to 100 people a day. A small Google script in that account does the sending; the "Email it to me" box stays hidden until these are done.
 
-1. The account owner upgrades: Cloudflare, Compute, Workers plans, Paid.
-2. Turn on sending for foxeyphotography.com: Compute, Email Service, Email Sending, Onboard Domain. It adds its own DNS records; the website records stay as they are.
-3. Make a Turnstile widget for foxeyphotography.com and www.foxeyphotography.com. It gives a public site key and a secret key.
-4. Save the secret: `wrangler secret put TURNSTILE_SECRET` and paste it there. Never put it in a file.
-5. Put the public site key in `.env.production` as `VITE_TURNSTILE_KEY=...`, then `npm run build` and `wrangler deploy`.
+In a browser signed in to **foxeyphotography@gmail.com only**:
 
-To switch it off, remove the site key, then build and deploy again.
-Emails come from gift@foxeyphotography.com, and replies go to foxeyphotography@gmail.com. The words are in `worker/email.ts`.
+1. Open https://script.google.com, press New project, and name it "Save the date".
+2. Delete what is in the box, paste everything from `google/save-the-date.gs`, and save.
+3. Pick `setup` in the menu at the top and press Run. Allow it to send email as you. Google may warn that it hasn't checked the app; it is your own script, so choose Advanced, then continue.
+4. The log at the bottom shows `GMAIL_KEY`. Copy the long code after it. Keep it private.
+5. Press Deploy, New deployment, type Web app. Execute as: Me. Who has access: Anyone. Press Deploy and copy the web app address ending in `/exec`.
+
+On the Mac, in the project folder:
+
+6. `wrangler secret put GMAIL_KEY`, then paste the code. `wrangler secret put GMAIL_URL`, then paste the address. Never put them in a file or a chat.
+7. Make a Turnstile widget for foxeyphotography.com and www.foxeyphotography.com, and save its secret with `wrangler secret put TURNSTILE_SECRET`.
+8. Put its public site key in `.env.production` as `VITE_TURNSTILE_KEY=...`, then `npm run build` and `wrangler deploy`.
+
+To switch it off, remove the site key, build and deploy; or archive the deployment in the Google script.
+The words are in `worker/email.ts`. If the Google script itself changes, use Deploy, Manage deployments, Edit, New version, so the address stays the same.

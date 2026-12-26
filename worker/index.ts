@@ -3,15 +3,16 @@ import { cardEmail } from './email'
 
 /**
  * Only /api/* reaches this Worker; every page is served straight from the built files.
- * POST /api/save-the-date emails a couple their own card. It is off until TURNSTILE_SECRET is set.
- * Nothing typed here is stored. The words of the email are fixed, so it can't be used to send anything else.
+ * POST /api/save-the-date emails a couple their own card from the studio's Gmail, through google/save-the-date.gs.
+ * It is off until its three secrets are set. Nothing is stored here; Gmail keeps a copy in Sent. The words of the email are fixed, so it can't be used to send anything else.
  */
 interface Env {
   ASSETS: { fetch(r: Request): Promise<Response> }
-  EMAIL: { send(m: object): Promise<{ messageId: string }> }
   PER_VISITOR: { limit(o: { key: string }): Promise<{ success: boolean }> }
   PER_ADDRESS: { limit(o: { key: string }): Promise<{ success: boolean }> }
   TURNSTILE_SECRET?: string
+  GMAIL_URL?: string
+  GMAIL_KEY?: string
 }
 const say = (status: number, error?: string) => Response.json(error ? { error } : { ok: true }, { status, headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' } })
 
@@ -19,7 +20,7 @@ export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     const url = new URL(req.url)
     if (url.pathname !== '/api/save-the-date') return env.ASSETS.fetch(req)
-    if (!env.TURNSTILE_SECRET) return say(503, 'off')
+    if (!env.TURNSTILE_SECRET || !env.GMAIL_URL || !env.GMAIL_KEY) return say(503, 'off')
     if (req.method !== 'POST') return say(405, 'method')
     if (req.headers.get('Origin') !== url.origin || !req.headers.get('Content-Type')?.startsWith('application/json')) return say(403, 'origin')
 
@@ -40,10 +41,13 @@ export default {
     if (!(await env.PER_ADDRESS.limit({ key: email.toLowerCase() })).success) return say(429, 'slow')
 
     try {
-      await env.EMAIL.send(cardEmail({ a, b, date, place, email }))
-      return say(200)
-    } catch (e) {
-      console.error('save-the-date email failed', (e as { code?: string }).code ?? 'unknown') // never the address
+      const r = await fetch(env.GMAIL_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key: env.GMAIL_KEY, ...cardEmail({ a, b, date, place, email }) }) })
+      const { ok, error } = await r.json() as { ok?: boolean; error?: string }
+      if (ok) return say(200)
+      console.error('save-the-date email refused', error) // never the address
+      return error === 'slow' ? say(429, 'slow') : say(502, 'send')
+    } catch {
+      console.error('save-the-date email failed: no clear answer from the Google script')
       return say(502, 'send')
     }
   },
