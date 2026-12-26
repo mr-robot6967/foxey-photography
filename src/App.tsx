@@ -232,14 +232,14 @@ function Heading({ title, children, light }: { title: string; children?: ReactNo
 /* ---------- one film, grown to fill the screen as you scroll (React Bits ScrollExpand) ---------- */
 function Cinema({ film, phone, paused, onPlay }: { film: Film; phone: boolean; paused: boolean; onPlay: (f: Film) => void }) {
   const t = useT()
-  const { ref, near } = useNear<HTMLDivElement>()
+  const { ref, near, ready } = useNear<HTMLDivElement>()
   return (
     <div ref={ref}>
       {/* the silent preview plays by itself; the photo shows until it starts, or if it can't */}
       <ScrollExpand useWindowScroll src={`https://i.ytimg.com/vi/${film.id}/maxres1.jpg`} alt=""
         startWidth={phone ? 82 : 46} startHeight={phone ? 34 : 50} startRadius={6} mediaZoom={1.25}
         scrollDistance={phone ? 0.7 : 0.9} holdDistance={0.25} smoothing={0.06} overlayScrim={0.35} className="cinema"
-        backdrop={near && !paused && <FilmPreview id={film.id} loop settle={4000} />}>
+        backdrop={ready && <FilmPreview id={film.id} loop settle={4200} play={near && !paused} />}>
         <div className="absolute inset-0">
           <div className="absolute inset-0 cursor-pointer" data-cursor="Play" onClick={() => onPlay(film)}>
             <span className="film-shade" />
