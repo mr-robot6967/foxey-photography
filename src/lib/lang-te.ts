@@ -33,8 +33,8 @@ const dict: Record<string, string> = {
   'Get a quote': 'కోట్ పొందండి', 'Menu': 'మెనూ', 'Chat on WhatsApp': 'వాట్సాప్‌లో మాట్లాడండి', 'Language': 'భాష',
   'Call': 'కాల్', 'Quote': 'కోట్', 'See the work': 'మా పని చూడండి',
   // hero
-  'Weddings of every tradition, in India and abroad, plus events, baby ceremonies, portraits and product shoots. Every glance, told as one story.':
-    'భారతదేశంలో, విదేశాల్లో అన్ని సంప్రదాయాల పెళ్లిళ్లు, వేడుకలు, సీమంతాలు, పోర్ట్రెయిట్‌లు, ప్రోడక్ట్ షూట్‌లు. ప్రతి చూపు, ఒకే కథగా.',
+  'Weddings of every tradition, in Visakhapatnam, across India and abroad, plus events, baby ceremonies, portraits and product shoots. Every glance, told as one story.':
+    'విశాఖపట్నంలో, భారతదేశమంతటా, విదేశాల్లో అన్ని సంప్రదాయాల పెళ్లిళ్లు, వేడుకలు, సీమంతాలు, పోర్ట్రెయిట్‌లు, ప్రోడక్ట్ షూట్‌లు. ప్రతి చూపు, ఒకే కథగా.',
   // Fairy Knots
   'The wedding studio of Foxey Photography, for couples of every faith and tradition, at home or far away, who want every moment remembered.':
     'ఫాక్సీ ఫోటోగ్రఫీ వెడ్డింగ్ స్టూడియో. ఏ మతమైనా, ఏ సంప్రదాయమైనా, ఇక్కడైనా దూరమైనా, ప్రతి క్షణం గుర్తుండాలనుకునే జంటల కోసం.',
@@ -124,5 +124,7 @@ const dict: Record<string, string> = {
   'An album, a highlight or full-length film, reels, a same-day edit, drone, live streaming, an LED screen and a photo booth.': 'ఆల్బమ్, హైలైట్ లేదా పూర్తి నిడివి ఫిల్మ్, రీల్స్, అదే రోజు ఎడిట్, డ్రోన్, లైవ్ స్ట్రీమింగ్, LED స్క్రీన్, ఫోటో బూత్.',
   'When will we get our photos and films?': 'మా ఫోటోలు, ఫిల్మ్‌లు ఎప్పుడు వస్తాయి?',
   'The delivery time is agreed in your package before the shoot, so ask us if you need something by a certain date.': 'డెలివరీ సమయం షూట్‌కు ముందే మీ ప్యాకేజీలో నిర్ణయిస్తాం. ఏదైనా ఒక తేదీలోపు కావాలంటే మాకు చెప్పండి.',
+  'Where are you based?': 'మీరు ఎక్కడ ఉన్నారు?',
+  'In Visakhapatnam (Vizag), Andhra Pradesh. We also travel across India and abroad.': 'ఆంధ్రప్రదేశ్‌లోని విశాఖపట్నంలో. భారతదేశమంతటా, విదేశాలకు కూడా వస్తాం.',
 }
 export default dict

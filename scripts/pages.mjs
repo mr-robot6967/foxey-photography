@@ -93,7 +93,7 @@ ${footer}
   writeFileSync(`dist${path}index.html`, html)
 }
 
-const studio = { '@type': 'ProfessionalService', name: 'Foxey Photography', url: `${SITE}/`, telephone: '+918142720212' }
+const studio = { '@type': 'ProfessionalService', name: 'Foxey Photography', url: `${SITE}/`, telephone: '+918142720212', address: { '@type': 'PostalAddress', addressLocality: 'Visakhapatnam', addressRegion: 'Andhra Pradesh', addressCountry: 'IN' } }
 const links = (title, items) => `<nav class="more" aria-label="${title}"><h2>${title}</h2><ul>${items.map(([to, name]) => `<li><a href="${to}">${name}</a></li>`).join('')}</ul></nav>`
 const paths = []
 
@@ -103,7 +103,7 @@ for (const s of SERVICES) {
   const guides = GUIDES.filter(g => g.service === s.slug).map(g => [`/blog/${g.slug}/`, g.title])
   page({
     path, p: s, meta: 'Services', lead: s.intro, crumbs: [['Home', '/'], [s.name, path]],
-    data: { '@type': 'Service', name: s.name, provider: studio },
+    data: { '@type': 'Service', name: s.name, provider: studio, areaServed: 'Visakhapatnam' },
     after: links('See also', [...guides, ...SERVICES.filter(o => o !== s).map(o => [`/${o.slug}/`, o.name])]),
   })
 }

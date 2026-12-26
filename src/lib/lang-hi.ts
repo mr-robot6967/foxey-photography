@@ -31,8 +31,8 @@ const dict: Record<string, string> = {
   'Weddings': 'शादियाँ', 'Portfolio': 'पोर्टफ़ोलियो', 'Films': 'फ़िल्में', 'Plan': 'प्लान', 'Services': 'सेवाएँ', 'About': 'हमारे बारे में',
   'Get a quote': 'कोटेशन पाएँ', 'Menu': 'मेन्यू', 'Chat on WhatsApp': 'व्हाट्सऐप पर बात करें', 'Language': 'भाषा',
   'Call': 'कॉल', 'Quote': 'कोटेशन', 'See the work': 'हमारा काम देखें',
-  'Weddings of every tradition, in India and abroad, plus events, baby ceremonies, portraits and product shoots. Every glance, told as one story.':
-    'भारत और विदेश में हर परंपरा की शादियाँ, साथ ही इवेंट, गोदभराई, पोर्ट्रेट और प्रोडक्ट शूट। हर नज़र, एक कहानी की तरह।',
+  'Weddings of every tradition, in Visakhapatnam, across India and abroad, plus events, baby ceremonies, portraits and product shoots. Every glance, told as one story.':
+    'विशाखापत्तनम, पूरे भारत और विदेश में हर परंपरा की शादियाँ, साथ ही इवेंट, गोदभराई, पोर्ट्रेट और प्रोडक्ट शूट। हर नज़र, एक कहानी की तरह।',
   'The wedding studio of Foxey Photography, for couples of every faith and tradition, at home or far away, who want every moment remembered.':
     'फ़ॉक्सी फ़ोटोग्राफ़ी का वेडिंग स्टूडियो, हर धर्म और परंपरा के उन जोड़ों के लिए, घर पर या दूर, जो हर पल याद रखना चाहते हैं।',
   'The wedding day': 'शादी का दिन',
@@ -115,5 +115,7 @@ const dict: Record<string, string> = {
   'An album, a highlight or full-length film, reels, a same-day edit, drone, live streaming, an LED screen and a photo booth.': 'एल्बम, हाइलाइट या पूरी फ़िल्म, रील्स, उसी दिन का एडिट, ड्रोन, लाइव स्ट्रीमिंग, LED स्क्रीन और फ़ोटो बूथ।',
   'When will we get our photos and films?': 'हमें फ़ोटो और फ़िल्में कब मिलेंगी?',
   'The delivery time is agreed in your package before the shoot, so ask us if you need something by a certain date.': 'डिलीवरी का समय शूट से पहले आपके पैकेज में तय होता है। किसी तारीख तक कुछ चाहिए तो हमें बताएँ।',
+  'Where are you based?': 'आप कहाँ हैं?',
+  'In Visakhapatnam (Vizag), Andhra Pradesh. We also travel across India and abroad.': 'आंध्र प्रदेश के विशाखापत्तनम में। हम पूरे भारत और विदेश में भी जाते हैं।',
 }
 export default dict

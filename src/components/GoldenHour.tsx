@@ -11,7 +11,7 @@ import { useT } from '@/lib/i18n'
 
 type Place = { name: string; lat: number; lon: number; tz: string }
 const label = (c: (typeof CITIES)[number]) => `${c[0]}, ${c[1]}`
-const QUICK = ['Hyderabad', 'Visakhapatnam', 'Goa', 'Udaipur', 'Dubai', 'Bali', 'London', 'New York']
+const QUICK = ['Visakhapatnam', 'Hyderabad', 'Goa', 'Udaipur', 'Dubai', 'Bali', 'London', 'New York']
 const W = 600, H = 220, HORIZON = 150, SCALE = 1.5, STEP = 10 // chart size, horizon line, px per degree, minutes per sample
 
 /** Sky colour for a sun height, from night through blue hour and golden hour to daylight. */
@@ -32,7 +32,7 @@ const phaseOf = (deg: number) => (deg >= 6 ? 'Daylight' : deg >= -0.833 ? 'Golde
 export default function GoldenHour() {
   const t = useT()
   const [date, setDate] = useState('')
-  const [query, setQuery] = useState('Hyderabad, India')
+  const [query, setQuery] = useState('Visakhapatnam, India')
   const [mine, setMine] = useState<Place | null>(null)
   const [locating, setLocating] = useState('')
   const [minute, setMinute] = useState(1020)

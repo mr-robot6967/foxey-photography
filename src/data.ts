@@ -95,6 +95,7 @@ export const EDITS: { before: string; after: string; title: string; alt: string 
 
 // Common questions, shown above the quote form.
 export const FAQ: [question: string, answer: string][] = [
+  ['Where are you based?', 'In Visakhapatnam (Vizag), Andhra Pradesh. We also travel across India and abroad.'],
   ['How do I get a price?', 'Answer a few questions in the form below, or message us on WhatsApp. We reply with a clear package: coverage, team size and what you receive.'],
   ['How do I know if my date is free?', 'Choose your date near the top of this page and ask us on WhatsApp, or send it in the quote form.'],
   ['Do you travel for weddings?', 'Yes, across India and abroad. Tell us the place and dates when you ask for a quote so we can plan for them.'],

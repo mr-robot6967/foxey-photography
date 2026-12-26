@@ -169,7 +169,7 @@ function Hero() {
       </div>
       <div className="hero-words">
         <h1 className="font-heading font-semibold" aria-label="Foxey Photography"><Letters word="Foxey" from={0} /> <Letters word="Photography" from={5} /></h1>
-        <p className="hero-line">{t('Weddings of every tradition, in India and abroad, plus events, baby ceremonies, portraits and product shoots. Every glance, told as one story.')}</p>
+        <p className="hero-line">{t('Weddings of every tradition, in Visakhapatnam, across India and abroad, plus events, baby ceremonies, portraits and product shoots. Every glance, told as one story.')}</p>
         <div className="hero-actions">
           <Magnet padding={40} magnetStrength={5}>
             <Button render={<a href="#contact" />} className={solid}>{t('Get a quote')}</Button>
@@ -532,7 +532,7 @@ function Page() {
             {MORE.map(([to, name]) => <a key={to} href={to} className="inline-flex min-h-11 items-center underline-offset-4 hover:text-ink hover:underline">{t(name)}</a>)}
           </nav>
           <div className="flex flex-wrap justify-between gap-x-8 gap-y-2">
-            <span>© 2026 Foxey Photography · Fairy Knots by Foxey</span>
+            <span>© 2026 Foxey Photography · Fairy Knots by Foxey · Visakhapatnam</span>
             <span className="flex flex-wrap items-center gap-x-6">
               <LangSelect />
               <a href="/blog/" className="inline-flex min-h-11 items-center underline underline-offset-4">{t('Wedding guides')}</a>

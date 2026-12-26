@@ -5,9 +5,9 @@
 export const SERVICES = [
   {
     slug: 'wedding-photography', name: 'Wedding photography and films',
-    title: 'Wedding Photography and Films', cover: ['garland', 'The bride places a flower garland on the groom'],
+    title: 'Wedding Photography and Films in Visakhapatnam', cover: ['garland', 'The bride places a flower garland on the groom'],
     description: 'Candid and traditional wedding photography, cinematic films, drone and albums by Fairy Knots by Foxey. Telugu, North Indian, church and destination weddings.',
-    intro: 'Fairy Knots is the wedding studio of Foxey Photography, for couples of every faith and tradition, in India and abroad.',
+    intro: 'Fairy Knots is the wedding studio of Foxey Photography, based in Visakhapatnam, for couples of every faith and tradition, in India and abroad.',
     ask: 'Hi Foxey Photography! I would like a quote for a wedding. Our date and place:',
     body: [
       ['h', 'Every ceremony, not only the big one'],
@@ -25,7 +25,7 @@ export const SERVICES = [
   },
   {
     slug: 'pre-wedding-shoot', name: 'Pre-wedding shoots',
-    title: 'Pre-Wedding Shoots, Photos and Films', cover: ['prewedding-temple', 'A couple in traditional clothes smile at each other in front of a white temple'],
+    title: 'Pre-Wedding Shoots in Visakhapatnam', cover: ['prewedding-temple', 'A couple in traditional clothes smile at each other in front of a white temple'],
     description: 'Pre-wedding photos, cinematic song videos and reels at beaches, temples, palaces, hills or a place that means something to you. By Foxey Photography.',
     intro: 'A shoot before the big day, at a place that means something to you.',
     ask: 'Hi Foxey Photography! I would like a quote for a pre-wedding shoot. Our date and place:',
@@ -43,7 +43,7 @@ export const SERVICES = [
   },
   {
     slug: 'maternity-seemantham-baby-photography', name: 'Maternity, seemantham and baby photography',
-    title: 'Maternity, Seemantham and Baby Photography', poster: 'gsde5sFRipc',
+    title: 'Maternity, Seemantham and Baby Photography in Visakhapatnam', poster: 'gsde5sFRipc',
     description: 'Seemantham and baby shower ceremonies, maternity portraits, newborn photos and naming ceremonies, in photos and films by Foxey Photography.',
     intro: 'Seemantham and baby shower ceremonies, maternity portraits and a baby’s first milestones, in photos and films.',
     ask: 'Hi Foxey Photography! I would like a quote for a maternity, seemantham or baby shoot. Date and place:',
@@ -60,7 +60,7 @@ export const SERVICES = [
   },
   {
     slug: 'event-photography', name: 'Event and party photography',
-    title: 'Event and Party Photography', poster: 'lVkPcgBIRM0',
+    title: 'Event and Party Photography in Visakhapatnam', poster: 'lVkPcgBIRM0',
     description: 'Photos and films of birthdays, anniversaries, house-warmings, dhoti functions and corporate events, covered candidly by Foxey Photography.',
     intro: 'Birthdays, anniversaries, house-warmings and corporate events, covered candidly so you can enjoy your own celebration.',
     ask: 'Hi Foxey Photography! I would like a quote for an event. Date, place and kind of event:',
@@ -77,7 +77,7 @@ export const SERVICES = [
   },
   {
     slug: 'product-photography', name: 'Product and commercial photography',
-    title: 'Product and Commercial Photography', poster: 'UtfaD2S5ks8',
+    title: 'Product and Commercial Photography in Visakhapatnam', poster: 'UtfaD2S5ks8',
     description: 'Product photos, catalogue shoots, food photography and brand videos for shops, restaurants and small businesses, by Foxey Photography.',
     intro: 'Clean product photos, catalogue shoots and brand content for shops, restaurants and small businesses.',
     ask: 'Hi Foxey Photography! I would like a quote for a product or commercial shoot. What we sell:',
