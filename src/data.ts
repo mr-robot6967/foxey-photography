@@ -7,6 +7,11 @@ export const WHATSAPP = 'https://wa.me/918142720212'
 export const WHATSAPP_HELLO = `${WHATSAPP}?text=${encodeURIComponent('Hi Foxey Photography! I found your website and would like to ask about a shoot. Date and place: ')}`
 export const EMAIL = 'foxeyphotography@gmail.com'
 
+/** Save-the-date emails: turn on once the Gmail script is set up (HOSTING-GUIDE.md). */
+export const EMAIL_CARDS: boolean = false
+/** Cloudflare Turnstile, the "are you human" check. This key is public; its secret lives only in Cloudflare. */
+export const TURNSTILE_KEY = '0x4AAAAAAHCUNFJQ3iMDewEw'
+
 export const SOCIAL = [
   { kind: 'phone', href: `tel:${PHONE}`, label: 'Call', text: PHONE_PRETTY },
   { kind: 'wa', href: WHATSAPP, label: 'WhatsApp', text: PHONE_PRETTY },

@@ -51,3 +51,24 @@ The blog is at `/blog/`. Each post is its own folder.
 
 **Later, if editing HTML gets tiresome:** you can add a simple admin page (e.g. Decap CMS or Pages CMS)
 so posts are written in a web editor like a Word document. Ask when you're ready.
+
+## Save-the-date emails (built, switched off)
+
+Cards are sent free from foxeyphotography@gmail.com, up to 100 people a day. A small Google script in that account does the sending; the "Email it to me" box stays hidden until these are done.
+
+In a browser signed in to **foxeyphotography@gmail.com only**:
+
+1. Open https://script.google.com, press New project, and name it "Save the date".
+2. Delete what is in the box, paste everything from `google/save-the-date.gs`, and save.
+3. Pick `setup` in the menu at the top and press Run. Allow it to send email as you. Google may warn that it hasn't checked the app; it is your own script, so choose Advanced, then continue.
+4. The log at the bottom shows `GMAIL_KEY`. Copy the long code after it. Keep it private.
+5. Press Deploy, New deployment, type Web app. Execute as: Me. Who has access: Anyone. Press Deploy and copy the web app address ending in `/exec`.
+
+On the Mac, in the project folder:
+
+6. `wrangler secret put GMAIL_KEY`, then paste the code. `wrangler secret put GMAIL_URL`, then paste the address. Never put them in a file or a chat.
+7. The Turnstile check "Foxey save-the-date" is already made and its secret saved.
+8. Set `EMAIL_CARDS` to `true` in `src/data.ts`, then `npm run build` and `wrangler deploy`.
+
+To switch it off, set `EMAIL_CARDS` to `false`, build and deploy; or archive the deployment in the Google script.
+The words are in `worker/email.ts`. If the Google script itself changes, use Deploy, Manage deployments, Edit, New version, so the address stays the same.
