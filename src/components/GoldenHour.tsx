@@ -11,7 +11,6 @@ import { useT } from '@/lib/i18n'
 
 type Place = { name: string; lat: number; lon: number; tz: string }
 const label = (c: (typeof CITIES)[number]) => `${c[0]}, ${c[1]}`
-const QUICK = ['Visakhapatnam', 'Hyderabad', 'Goa', 'Udaipur', 'Dubai', 'Bali', 'London', 'New York']
 const W = 600, H = 220, HORIZON = 150, SCALE = 1.5, STEP = 10 // chart size, horizon line, px per degree, minutes per sample
 
 /** Sky colour for a sun height, from night through blue hour and golden hour to daylight. */
@@ -37,6 +36,7 @@ export default function GoldenHour() {
   const [locating, setLocating] = useState('')
   const [minute, setMinute] = useState(1020)
   const [mounted, setMounted] = useState(false)
+  const [open, setOpen] = useState(false)
 
   useEffect(() => {
     setMounted(true)
@@ -117,33 +117,59 @@ export default function GoldenHour() {
   const noSet = l && !l.sunset, noRise = l && !l.sunrise
   const hours = [6, 12, 18].map(h => (mounted ? new Date(Date.UTC(2000, 0, 1, h)).toLocaleTimeString(undefined, { timeZone: 'UTC', hour: 'numeric' }) : `${h}:00`))
 
+  const city = place && (place === mine ? t('your area') : place.name.split(',')[0])
   return (
-    <div className="grid content-start gap-5">
-      <div>
-        <h3 className="text-[clamp(28px,3vw,36px)] leading-tight font-semibold">{t('When is the light best?')}</h3>
-        <p className="mt-1.5 text-base text-soft">{t('Golden hour, sunrise and sunset for your day and city. Worked out on your phone; nothing is sent anywhere.')}</p>
-      </div>
-
-      <form onSubmit={e => e.preventDefault()} className="grid gap-3 sm:grid-cols-2">
-        <label className="grid gap-1.5 text-[15px] font-semibold">{t('Date')}
+    <div className="light-card">
+      <div className="grid items-end gap-x-12 gap-y-6 md:grid-cols-[1fr_auto]">
+        <div>
+          <h3 className="text-[clamp(24px,2.6vw,32px)] leading-tight font-semibold">{t('The best time for your couple photos')}</h3>
+          {/* the answer, in one line */}
+          <p className="mt-3 flex items-center gap-3 font-heading text-[clamp(30px,5vw,52px)] leading-none font-semibold text-gold tabular-nums" aria-live="polite">
+            <SunsetIcon className="size-[.8em] flex-none" aria-hidden="true" />
+            {l?.goldenEveningStart && l.sunset ? `${time(l.goldenEveningStart)} – ${time(l.sunset)}` : '–'}
+          </p>
+          <p className="mt-3 text-base text-soft">{city
+            ? t('Just before sunset in {c}, when the light is soft and warm.', { c: city })
+            : t('We don’t know that city yet. Try a nearby one, or use your location.')}</p>
+        </div>
+        <label className="grid gap-1.5 text-[15px] font-semibold md:w-[240px]">{t('Your wedding date')}
           <Input type="date" size="lg" value={date} onChange={e => { const v = (e.target as HTMLInputElement).value; setDate(v); if (v) pickDate(v) }} />
         </label>
-        <label className="grid gap-1.5 text-[15px] font-semibold">{t('City')}
-          <Input size="lg" list="gh-cities" value={query} onChange={e => setQuery((e.target as HTMLInputElement).value)} autoComplete="off" spellCheck={false} />
-        </label>
-        <datalist id="gh-cities">{CITIES.map(c => <option key={label(c)} value={label(c)} />)}</datalist>
-        <div className="flex flex-wrap items-center gap-2 sm:col-span-2">
-          <button type="button" onClick={locate} className="preset inline-flex items-center gap-1.5"><LocateFixedIcon className="size-4" /> {t('Use my location')}</button>
-          {QUICK.map(n => {
-            const c = CITIES.find(c => c[0] === n)!
-            const v = label(c)
-            return <button key={n} type="button" aria-pressed={query === v} onClick={() => setQuery(v)} className={`preset${query === v ? ' is-on' : ''}`}>{n}</button>
-          })}
-        </div>
-        {locating && <p className="text-[15px] text-soft sm:col-span-2" role="status">{t(locating)}</p>}
-        {!place && query.trim() && <p className="text-[15px] text-blush sm:col-span-2" role="status">{t('We don’t know that city yet. Try a nearby one, or use your location.')}</p>}
-      </form>
+      </div>
+      <button type="button" aria-expanded={open} aria-controls="light-more" onClick={() => setOpen(!open)} className="plan-link mt-4">{t(open ? 'Show less' : 'Change city or see the whole day')}</button>
 
+      {open && <div id="light-more" className="mt-5 grid gap-x-10 gap-y-5 lg:grid-cols-2">
+        <div className="grid content-start gap-4">
+          <form onSubmit={e => e.preventDefault()} className="grid gap-3">
+            <label className="grid gap-1.5 text-[15px] font-semibold">{t('City')}
+              <Input size="lg" list="gh-cities" value={query} onChange={e => setQuery((e.target as HTMLInputElement).value)} autoComplete="off" spellCheck={false} />
+            </label>
+            <datalist id="gh-cities">{CITIES.map(c => <option key={label(c)} value={label(c)} />)}</datalist>
+            <button type="button" onClick={locate} className="preset inline-flex w-fit items-center gap-1.5"><LocateFixedIcon className="size-4" /> {t('Use my location')}</button>
+            {locating && <p className="text-[15px] text-soft" role="status">{t(locating)}</p>}
+          </form>
+      {l && (noSet ? <p>{t('The sun doesn’t set that day: light all night.')}</p> : noRise ? <p>{t('The sun doesn’t rise that day.')}</p> : (
+        <div className="grid gap-3 sm:grid-cols-2">
+          {[
+            ['Morning', [[MoonIcon, 'Blue hour', l.blueStart, l.sunrise, 'blue'], [SunriseIcon, 'Sunrise', l.sunrise, null, ''], [SunIcon, 'Golden hour', l.sunrise, l.goldenMorningEnd, 'gold']]],
+            ['Evening', [[SunIcon, 'Golden hour', l.goldenEveningStart, l.sunset, 'gold'], [SunsetIcon, 'Sunset', l.sunset, null, ''], [MoonIcon, 'Blue hour', l.sunset, l.blueEnd, 'blue']]],
+          ].map(([part, rows]) => (
+            <div key={part as string} className="times">
+              <p className="eyebrow">{t(part as string)}</p>
+              <ul className="mt-2 grid">
+                {(rows as [typeof SunIcon, string, Date | null, Date | null, string][]).map(([Icon, name, a, b, kind]) => (
+                  <li key={name} className={`time-row ${kind ? `is-${kind}` : ''}`}>
+                    <Icon className="size-4 flex-none" aria-hidden="true" />
+                    <span className="flex-1">{t(name)}</span>
+                    <strong className="tabular-nums">{time(a)}{b && <> – {time(b)}</>}</strong>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      ))}
+        </div>
       <figure className="sky">
         {day && !noSet && !noRise && (
           <div className="sky-read" aria-live="polite">
@@ -184,37 +210,9 @@ export default function GoldenHour() {
         </label>
         <p className="mt-1 text-center text-[13px] text-soft">{t('Drag the sun through the day')}</p>
       </figure>
-
-      {l && (noSet ? <p>{t('The sun doesn’t set that day: light all night.')}</p> : noRise ? <p>{t('The sun doesn’t rise that day.')}</p> : (
-        <div className="grid gap-3 sm:grid-cols-2">
-          {[
-            ['Morning', [[MoonIcon, 'Blue hour', l.blueStart, l.sunrise, 'blue'], [SunriseIcon, 'Sunrise', l.sunrise, null, ''], [SunIcon, 'Golden hour', l.sunrise, l.goldenMorningEnd, 'gold']]],
-            ['Evening', [[SunIcon, 'Golden hour', l.goldenEveningStart, l.sunset, 'gold'], [SunsetIcon, 'Sunset', l.sunset, null, ''], [MoonIcon, 'Blue hour', l.sunset, l.blueEnd, 'blue']]],
-          ].map(([part, rows]) => (
-            <div key={part as string} className="times">
-              <p className="eyebrow">{t(part as string)}</p>
-              <ul className="mt-2 grid">
-                {(rows as [typeof SunIcon, string, Date | null, Date | null, string][]).map(([Icon, name, a, b, kind]) => (
-                  <li key={name} className={`time-row ${kind ? `is-${kind}` : ''}`}>
-                    <Icon className="size-4 flex-none" aria-hidden="true" />
-                    <span className="flex-1">{t(name)}</span>
-                    <strong className="tabular-nums">{time(a)}{b && <> – {time(b)}</>}</strong>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      ))}
-
-      {l && l.goldenEveningStart && l.sunset && place && (
-        <p className="tip">
-          <SunIcon className="mt-0.5 size-5 flex-none text-gold" aria-hidden="true" />
-          <span>{t('For couple portraits, plan {a} to {b} on {d}. That soft, warm light is the most flattering of the day.', { a: time(l.goldenEveningStart), b: time(l.sunset), d: longDate })}</span>
-        </p>
-      )}
-      {date && place && (
-        <Button render={<a href={ask} target="_blank" rel="noopener" />} className="h-12! w-fit rounded-full border-ink/50! bg-transparent! px-6! text-base! font-bold text-ink! hover:bg-white/8!">
+      </div>}
+      {date && place && open && (
+        <Button render={<a href={ask} target="_blank" rel="noopener" />} className="mt-6 h-12! w-fit rounded-full border-ink/50! bg-transparent! px-6! text-base! font-bold text-ink! hover:bg-white/8!">
           <SocialIcon kind="wa" className="size-5" /> {t('Ask if we’re free that day')}
         </Button>
       )}

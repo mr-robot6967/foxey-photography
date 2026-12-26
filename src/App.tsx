@@ -429,13 +429,11 @@ function Page() {
         </section>
 
         {/* ---- plan your day: the moments to cover, and the best light ---- */}
-        <section id="plan" className="band border-t border-line">
+        <section id="plan" className="band bg-ivory text-[#4a0f22]">
           <div className="wrap">
-            <Heading title="Plan your day">Two small tools for couples: lay out your wedding, and find the most beautiful light on your date, anywhere in the world.</Heading>
-            <div className="grid gap-x-[clamp(32px,5vw,72px)] gap-y-14 lg:grid-cols-2">
-              <Suspense fallback={<div className="min-h-[520px]" />}><Planner /></Suspense>
-              <Suspense fallback={<div className="min-h-[720px]" />}><GoldenHour /></Suspense>
-            </div>
+            <Heading title="Plan your day" light>Pick the wedding most like yours and we’ll suggest what to photograph.</Heading>
+            <Suspense fallback={<div className="min-h-[280px]" />}><Planner /></Suspense>
+            <div className="mt-12"><Suspense fallback={<div className="min-h-[300px]" />}><GoldenHour /></Suspense></div>
           </div>
         </section>
 
