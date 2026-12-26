@@ -1,7 +1,7 @@
 # foxeyphotography.com: site notes
 
 Domain: **foxeyphotography.com**, registered at **GoDaddy**.
-Hosting of this new site: **Cloudflare Pages**, project `foxeyphotography`. Until the nameservers are moved, the old GoDaddy site stays on the domain.
+Hosting of this new site: **Cloudflare Workers** (static files only), project `foxeyphotography`, set up in `wrangler.jsonc`. To publish: `npm run build`, then `wrangler deploy`. Until the nameservers are moved, the old GoDaddy site stays on the domain.
 DNS records: see `DNS-RECORDS.md`.
 
 ## How the site is built
