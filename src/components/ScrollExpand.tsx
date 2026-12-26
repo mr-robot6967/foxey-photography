@@ -42,6 +42,8 @@ export interface ScrollExpandProps {
   overlayScrim?: number;
   useWindowScroll?: boolean;
   enabled?: boolean;
+  /** Shown over the media from the start, inside the growing frame (children only fade in at the end). */
+  backdrop?: ReactNode;
   children?: ReactNode;
   className?: string;
   style?: CSSProperties;
@@ -67,6 +69,7 @@ const ScrollExpand: React.FC<ScrollExpandProps> = ({
   overlayScrim = 0.45,
   useWindowScroll = false,
   enabled = true,
+  backdrop,
   children,
   className = '',
   style,
@@ -270,6 +273,7 @@ const ScrollExpand: React.FC<ScrollExpandProps> = ({
             className="absolute inset-0 [clip-path:inset(21%_29%_21%_29%_round_24px)] [will-change:clip-path]"
           >
             {media}
+            {backdrop}
             <div
               ref={scrimRef}
               className="absolute inset-0 opacity-0 pointer-events-none bg-[linear-gradient(to_top,rgba(0,0,0,0.75),rgba(0,0,0,0.1)_45%,rgba(0,0,0,0.35))]"
