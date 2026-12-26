@@ -4,5 +4,9 @@
   "account_id": "51262ed9dda51509843e989921f55e48",
   "compatibility_date": "2026-12-16",
   "workers_dev": true,
+  "routes": [
+    { "pattern": "foxeyphotography.com", "custom_domain": true },
+    { "pattern": "www.foxeyphotography.com", "custom_domain": true }
+  ],
   "assets": { "directory": "./dist", "not_found_handling": "404-page" }
 }
