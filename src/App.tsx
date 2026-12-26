@@ -160,8 +160,17 @@ function Hero() {
   return (
     <section className="hero">
       <div className="hero-photo">
-        <img {...photo('wedding-night-walk')} sizes="(min-width: 768px) 100vw, 172vw" fetchPriority="high"
-          alt="A bride and groom walk hand in hand under strings of lights on their wedding night" />
+        {/* phones get a square crop, which is all they show; made from img/wedding-night-walk.jpg */}
+        <picture>
+          {(['avif', 'webp'] as const).flatMap(ext => [
+            <source key={`phone-${ext}`} media="(max-width: 767px)" type={`image/${ext}`} sizes="122vw"
+              srcSet={[640, 960, 1200].map(w => `/img/hero/phone-${w}.${ext} ${w}w`).join(', ')} />,
+            <source key={`wide-${ext}`} type={`image/${ext}`} sizes="100vw"
+              srcSet={[1200, 1900].map(w => `/img/hero/wide-${w}.${ext} ${w}w`).join(', ')} />,
+          ])}
+          <img src="/img/wedding-night-walk.jpg" width={1900} height={1426} fetchPriority="high"
+            alt="A bride and groom walk hand in hand under strings of lights on their wedding night" />
+        </picture>
         <div className="lights" aria-hidden="true">
           {LIGHTS.map(([x, y, size, delay]) => <i key={x} style={{ left: `${x}%`, top: `${y}%`, width: size, height: size, animationDelay: `${delay}s` }} />)}
         </div>
