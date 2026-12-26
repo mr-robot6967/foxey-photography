@@ -21,7 +21,7 @@ import { Sheet, SheetPopup, SheetTitle, SheetTrigger } from '@/components/ui/she
 import { Tabs, TabsList, TabsPanel, TabsTab } from '@/components/ui/tabs'
 import { photo } from '@/lib/photo'
 import { pickShoot } from '@/lib/shoot'
-import { DIVISIONS, EDITS, FILMS, MARQUEE, PHONE, PHONE_PRETTY, PHOTOS, RITUALS, SOCIAL, WHATSAPP, type Film } from '@/data'
+import { DIVISIONS, EDITS, FILMS, FAQ, MARQUEE, PHONE, PHONE_PRETTY, PHOTOS, RITUALS, SOCIAL, WHATSAPP, WHATSAPP_HELLO, type Film } from '@/data'
 import { LangProvider, LangSelect, useT } from '@/lib/i18n'
 import BeforeAfter from '@/components/BeforeAfter'
 import InstaStrip from '@/components/InstaStrip'
@@ -34,6 +34,11 @@ const ScrollVelocity = lazy(() => import('@/components/ScrollVelocity'))
 const NAV = [
   ['#fairy-knots', 'Weddings'], ['#portfolio', 'Portfolio'], ['#films', 'Films'], ['#plan', 'Plan'],
   ['#services', 'Services'], ['#about', 'About'],
+]
+// each has its own page, written by scripts/pages.mjs
+const MORE = [
+  ['/wedding-photography/', 'Wedding photography'], ['/pre-wedding-shoot/', 'Pre-wedding shoots'], ['/maternity-seemantham-baby-photography/', 'Maternity and baby'],
+  ['/event-photography/', 'Events'], ['/product-photography/', 'Product photography'],
 ]
 const WEDDING = 'Wedding (Fairy Knots by Foxey)'
 const SITE = 'https://foxeyphotography.com/'
@@ -126,7 +131,7 @@ function Header() {
               </nav>
               <LangSelect className="mt-6 self-start" />
               <div className="mt-auto grid gap-3 pt-8">
-                <Button render={<a href={WHATSAPP} target="_blank" rel="noopener" />} className={solid}><SocialIcon kind="wa" className="size-5" /> {t('Chat on WhatsApp')}</Button>
+                <Button render={<a href={WHATSAPP_HELLO} target="_blank" rel="noopener" />} className={solid}><SocialIcon kind="wa" className="size-5" /> {t('Chat on WhatsApp')}</Button>
                 <Button variant="outline" render={<a href={`tel:${PHONE}`} />} className={lineOnDark}><SocialIcon kind="phone" className="size-5" /> {PHONE_PRETTY}</Button>
               </div>
             </div>
@@ -303,7 +308,7 @@ function ThumbBar() {
       className={`fixed inset-x-0 bottom-0 z-30 flex border-t border-line bg-bg pb-[env(safe-area-inset-bottom)] transition-transform duration-300 md:hidden ${show ? '' : 'translate-y-[calc(100%+64px)]'}`}>
       <a href={`tel:${PHONE}`} className={item}><SocialIcon kind="phone" className="size-5" /> {t('Call')}</a>
       <span className="w-[88px] flex-none" aria-hidden="true" />
-      <a href={WHATSAPP} target="_blank" rel="noopener" className={item}><SocialIcon kind="wa" className="size-5" /> {t('WhatsApp')}</a>
+      <a href={WHATSAPP_HELLO} target="_blank" rel="noopener" className={item}><SocialIcon kind="wa" className="size-5" /> {t('WhatsApp')}</a>
       <a href="#contact" onClick={flash} className="shutter" aria-label={t('Get a quote')}><span className="shutter-ring"><span /></span><span className="shutter-word">{t('Quote')}</span></a>
     </nav>
   )
@@ -373,6 +378,7 @@ function Page() {
               <Button variant="outline" render={<a href="https://instagram.com/fairyknotsbyfoxey" target="_blank" rel="noopener" />} className={lineOnLight}>
                 <SocialIcon kind="ig" className="size-5" /> @fairyknotsbyfoxey
               </Button>
+              <a href="/wedding-photography/" className="inline-flex min-h-12 items-center px-2 font-bold underline underline-offset-4">{t('What we cover')}</a>
             </div>
           </div>
         </section>
@@ -430,6 +436,7 @@ function Page() {
                 <p className="mt-2.5 text-base text-soft">{t(d.text)}</p>
                 <a href="#contact" onClick={() => pickShoot(d.type)} aria-label={`${t('Ask for a quote')}: ${t(d.name)}`}
                   className="mt-auto inline-flex min-h-11 w-fit items-center pt-4 font-bold text-blush underline decoration-blush/40 underline-offset-4 hover:decoration-blush">{t('Ask for a quote')}</a>
+                {d.page && <a href={d.page} aria-label={`${t('Learn more')}: ${t(d.name)}`} className="inline-flex min-h-11 w-fit items-center text-soft underline decoration-soft/40 underline-offset-4 hover:text-ink">{t('Learn more')}</a>}
               </SpotlightCard>
             ))}
           </AnimatedContent>
@@ -460,6 +467,19 @@ function Page() {
 
         <InstaStrip />
 
+        {/* ---- questions ---- */}
+        <section id="questions" className="wrap band border-t border-line">
+          <Heading title="Good to know" />
+          <div className="faq max-w-[760px]">
+            {FAQ.map(([q, answer]) => (
+              <details key={q} name="faq">
+                <summary>{t(q)}</summary>
+                <p>{t(answer)}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+
         {/* ---- contact ---- */}
         <SaveTheDate />
 
@@ -469,7 +489,7 @@ function Page() {
               <Heading title="Let’s plan your shoot" light>Answer a few questions and they open in WhatsApp as a message, ready to send. Or just call.</Heading>
               <a href={`tel:${PHONE}`} className="inline-flex min-h-12 items-center font-heading text-[clamp(32px,4vw,44px)] leading-none font-semibold whitespace-nowrap no-underline">{PHONE_PRETTY}</a>
               <div className="mt-4 flex flex-wrap gap-3">
-                <Button render={<a href={WHATSAPP} target="_blank" rel="noopener" />} className={maroon}><SocialIcon kind="wa" className="size-5" /> {t('Chat on WhatsApp')}</Button>
+                <Button render={<a href={WHATSAPP_HELLO} target="_blank" rel="noopener" />} className={maroon}><SocialIcon kind="wa" className="size-5" /> {t('Chat on WhatsApp')}</Button>
               </div>
               <ul className="mt-6 hidden gap-1 md:grid">
                 {SOCIAL.slice(2).map(s => (
@@ -508,11 +528,14 @@ function Page() {
               </li>
             ))}
           </ul>
+          <nav aria-label={t('More pages')} className="flex flex-wrap gap-x-6">
+            {MORE.map(([to, name]) => <a key={to} href={to} className="inline-flex min-h-11 items-center underline-offset-4 hover:text-ink hover:underline">{t(name)}</a>)}
+          </nav>
           <div className="flex flex-wrap justify-between gap-x-8 gap-y-2">
             <span>© 2026 Foxey Photography · Fairy Knots by Foxey</span>
             <span className="flex flex-wrap items-center gap-x-6">
               <LangSelect />
-              <a href="/blog/" className="inline-flex min-h-11 items-center underline underline-offset-4">Blog</a>
+              <a href="/blog/" className="inline-flex min-h-11 items-center underline underline-offset-4">{t('Wedding guides')}</a>
             </span>
           </div>
         </div>

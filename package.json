@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "photos": "node scripts/photos.mjs",
-    "build": "tsc && vite build && vite build --ssr src/entry-server.tsx --outDir .ssr && node scripts/prerender.mjs",
+    "build": "tsc && vite build && vite build --ssr src/entry-server.tsx --outDir .ssr && node scripts/prerender.mjs && node scripts/pages.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
