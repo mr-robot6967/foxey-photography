@@ -3,6 +3,8 @@
 export const PHONE = '+918142720212'
 export const PHONE_PRETTY = '+91 81427 20212'
 export const WHATSAPP = 'https://wa.me/918142720212'
+/** Opens WhatsApp with a first line already written, so it is easy to say hello. */
+export const WHATSAPP_HELLO = `${WHATSAPP}?text=${encodeURIComponent('Hi Foxey Photography! I found your website and would like to ask about a shoot. Date and place: ')}`
 export const EMAIL = 'foxeyphotography@gmail.com'
 
 export const SOCIAL = [
@@ -15,11 +17,11 @@ export const SOCIAL = [
   { kind: 'yt', href: 'https://youtube.com/@foxeyphotography', label: 'YouTube', text: '@foxeyphotography' },
 ] as const
 
-export const DIVISIONS = [
-  { name: 'Events and parties', type: 'Event or party', text: 'Birthdays, anniversaries, house-warmings and corporate events, covered candidly so you can enjoy your own celebration.', items: ['Birthdays', 'Anniversaries', 'Corporate', 'House-warming'] },
-  { name: 'Maternity, seemantham and baby', type: 'Maternity or baby', text: 'Seemantham and baby shower ceremonies, maternity portraits and a baby’s first milestones, in photos and films.', items: ['Seemantham', 'Baby shower', 'Maternity', 'Newborn', 'Naming ceremony'] },
+export const DIVISIONS: { name: string; type: string; page?: string; text: string; items: string[] }[] = [
+  { name: 'Events and parties', type: 'Event or party', page: '/event-photography/', text: 'Birthdays, anniversaries, house-warmings and corporate events, covered candidly so you can enjoy your own celebration.', items: ['Birthdays', 'Anniversaries', 'Corporate', 'House-warming'] },
+  { name: 'Maternity, seemantham and baby', type: 'Maternity or baby', page: '/maternity-seemantham-baby-photography/', text: 'Seemantham and baby shower ceremonies, maternity portraits and a baby’s first milestones, in photos and films.', items: ['Seemantham', 'Baby shower', 'Maternity', 'Newborn', 'Naming ceremony'] },
   { name: 'Portraits and family', type: 'Portrait or family', text: 'Family sessions, couple portraits and personal profiles, outdoors or at home.', items: ['Family', 'Couples', 'Kids', 'Profiles'] },
-  { name: 'Product and commercial', type: 'Product or commercial', text: 'Clean product photos, catalogue shoots and brand content for shops, restaurants and small businesses.', items: ['Products', 'Catalogue', 'Food', 'Brand content'] },
+  { name: 'Product and commercial', type: 'Product or commercial', page: '/product-photography/', text: 'Clean product photos, catalogue shoots and brand content for shops, restaurants and small businesses.', items: ['Products', 'Catalogue', 'Food', 'Brand content'] },
   { name: 'Automotive and travel', type: 'Automotive or travel', text: 'Car shoots with dramatic light, plus landscapes and travel stories from the road.', items: ['Cars', 'Bikes', 'Landscapes', 'Travel'] },
   { name: 'Editing and Lightroom presets', type: 'Editing or presets', text: 'Photo and video editing services, and the colour presets behind the Foxey look.', items: ['Photo editing', 'Video editing', 'Presets'] },
 ]
@@ -90,3 +92,13 @@ export const FLEX = ['Yes, flexible', 'A little', 'Fixed']
 // before-and-after pairs for the editing section; it stays hidden until at least one is added.
 // Each name is a photo in public/img (run `npm run photos` after adding them).
 export const EDITS: { before: string; after: string; title: string; alt: string }[] = []
+
+// Common questions, shown above the quote form.
+export const FAQ: [question: string, answer: string][] = [
+  ['Where are you based?', 'In Visakhapatnam (Vizag), Andhra Pradesh. We also travel across India and abroad.'],
+  ['How do I get a price?', 'Answer a few questions in the form below, or message us on WhatsApp. We reply with a clear package: coverage, team size and what you receive.'],
+  ['How do I know if my date is free?', 'Choose your date near the top of this page and ask us on WhatsApp, or send it in the quote form.'],
+  ['Do you travel for weddings?', 'Yes, across India and abroad. Tell us the place and dates when you ask for a quote so we can plan for them.'],
+  ['What can we add to our wedding package?', 'An album, a highlight or full-length film, reels, a same-day edit, drone, live streaming, an LED screen and a photo booth.'],
+  ['When will we get our photos and films?', 'The delivery time is agreed in your package before the shoot, so ask us if you need something by a certain date.'],
+]

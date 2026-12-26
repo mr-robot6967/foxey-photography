@@ -571,3 +571,11 @@ body:has(.viewer, [data-slot=dialog-popup]) nav[aria-label="Quick contact"] { vi
 .lang-select::after { content: ""; position: absolute; right: 13px; top: 50%; width: 6px; height: 6px; margin-top: -5px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; rotate: 45deg; pointer-events: none; opacity: .7; }
 /* Telugu and Devanagari use the phone's own fonts; the display font has no such letters, so give them room */
 :lang(te) :is(h2, h3), :lang(hi) :is(h2, h3) { font-family: var(--font-sans); letter-spacing: 0; line-height: 1.3; }
+
+/* ---------- common questions ---------- */
+.faq details { border-bottom: 1px solid var(--color-line); }
+.faq summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding-block: 12px; cursor: pointer; list-style: none; font: 600 clamp(20px, 2.2vw, 24px)/1.25 var(--font-heading); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; flex: none; color: var(--color-ember); font: 400 28px/1 var(--font-sans, sans-serif); }
+.faq details[open] summary::after { content: "–"; }
+.faq details p { max-width: 60ch; padding-bottom: 20px; color: var(--color-soft); font-size: 17px; }

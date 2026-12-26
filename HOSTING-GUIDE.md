@@ -1,7 +1,7 @@
 # foxeyphotography.com: site notes
 
 Domain: **foxeyphotography.com**, registered at **GoDaddy**.
-Hosting of this new site: **not chosen yet.** A GoDaddy Website Builder site is live on the domain today.
+Hosting of this new site: **Cloudflare Workers** (static files only), project `foxeyphotography`, set up in `wrangler.jsonc`. To publish: `npm run build`, then `wrangler deploy`. Until the nameservers are moved, the old GoDaddy site stays on the domain.
 DNS records: see `DNS-RECORDS.md`.
 
 ## How the site is built
@@ -25,7 +25,7 @@ Older versions: `backup-react-v1/` (before the December 2026 redesign) and `back
 The enquiry form opens WhatsApp with the answers filled in. Answers are kept only in the visitor's own browser tab, so a
 refresh doesn't lose them.
 
-The blog is linked in the footer only, because it has no posts yet. After the first post, add `['/blog/', 'Blog']` to `NAV` in `src/App.tsx`.
+Service pages (`/wedding-photography/` and so on) and the first guides are written from `scripts/content.mjs` during `npm run build`. They show on the built site (`npm run build`, then `npm run preview`), not in `npm run dev`. The blog is linked in the footer.
 
 ---
 
@@ -40,7 +40,7 @@ The blog is at `/blog/`. Each post is its own folder.
 3. Put the post's photos in `public/img/blog/`. Make them about 1600px wide and under 400 KB each.
    https://squoosh.app does this in the browser.
 4. In `public/blog/index.html`, copy the sample card (instructions are inside), point it to your post, and
-   delete the "Our first stories are on the way" line after your first post.
+   leave the "Our first stories are on the way" line: the build swaps it for the guides.
 5. Add a line to `public/sitemap.xml`:
    `<url><loc>https://foxeyphotography.com/blog/sukeerthi-siroj-wedding/</loc></url>`
 6. Run `npm run build` and upload `dist` again (or push, if your host builds for you).

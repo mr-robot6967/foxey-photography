@@ -31,8 +31,8 @@ const dict: Record<string, string> = {
   'Weddings': 'शादियाँ', 'Portfolio': 'पोर्टफ़ोलियो', 'Films': 'फ़िल्में', 'Plan': 'प्लान', 'Services': 'सेवाएँ', 'About': 'हमारे बारे में',
   'Get a quote': 'कोटेशन पाएँ', 'Menu': 'मेन्यू', 'Chat on WhatsApp': 'व्हाट्सऐप पर बात करें', 'Language': 'भाषा',
   'Call': 'कॉल', 'Quote': 'कोटेशन', 'See the work': 'हमारा काम देखें',
-  'Weddings of every tradition, in India and abroad, plus events, baby ceremonies, portraits and product shoots. Every glance, told as one story.':
-    'भारत और विदेश में हर परंपरा की शादियाँ, साथ ही इवेंट, गोदभराई, पोर्ट्रेट और प्रोडक्ट शूट। हर नज़र, एक कहानी की तरह।',
+  'Weddings of every tradition, in Visakhapatnam, across India and abroad, plus events, baby ceremonies, portraits and product shoots. Every glance, told as one story.':
+    'विशाखापत्तनम, पूरे भारत और विदेश में हर परंपरा की शादियाँ, साथ ही इवेंट, गोदभराई, पोर्ट्रेट और प्रोडक्ट शूट। हर नज़र, एक कहानी की तरह।',
   'The wedding studio of Foxey Photography, for couples of every faith and tradition, at home or far away, who want every moment remembered.':
     'फ़ॉक्सी फ़ोटोग्राफ़ी का वेडिंग स्टूडियो, हर धर्म और परंपरा के उन जोड़ों के लिए, घर पर या दूर, जो हर पल याद रखना चाहते हैं।',
   'The wedding day': 'शादी का दिन',
@@ -95,5 +95,27 @@ const dict: Record<string, string> = {
   'Step {n} of {t}': 'चरण {n} / {t}', 'Only this step is needed': 'सिर्फ़ यही चरण ज़रूरी है', 'Optional, but it helps us quote': 'वैकल्पिक, पर कोटेशन में मदद करता है',
   'Next': 'आगे', 'Back': 'पीछे', 'Skip and send now': 'छोड़ें और अभी भेजें',
   'Please add your name or phone number so we can reach you.': 'कृपया अपना नाम या फ़ोन नंबर दें ताकि हम आपसे संपर्क कर सकें।',
+  'Learn more': 'और जानें',
+  'What we cover': 'हम क्या कवर करते हैं',
+  'Good to know': 'जानने योग्य बातें',
+  'More pages': 'और पेज',
+  'Wedding guides': 'वेडिंग गाइड',
+  'Wedding photography': 'वेडिंग फ़ोटोग्राफ़ी',
+  'Pre-wedding shoots': 'प्री-वेडिंग शूट',
+  'Maternity and baby': 'मैटरनिटी और बेबी',
+  'Events': 'इवेंट',
+  'Product photography': 'प्रोडक्ट फ़ोटोग्राफ़ी',
+  'How do I get a price?': 'कीमत कैसे पता करें?',
+  'Answer a few questions in the form below, or message us on WhatsApp. We reply with a clear package: coverage, team size and what you receive.': 'नीचे फ़ॉर्म में कुछ सवालों के जवाब दें, या व्हाट्सऐप पर मैसेज करें। हम एक साफ़ पैकेज भेजते हैं: कवरेज, टीम का आकार और आपको क्या मिलेगा।',
+  'How do I know if my date is free?': 'कैसे पता चले कि हमारी तारीख खाली है?',
+  'Choose your date near the top of this page and ask us on WhatsApp, or send it in the quote form.': 'इस पेज के ऊपर अपनी तारीख चुनकर व्हाट्सऐप पर पूछें, या कोटेशन फ़ॉर्म में भेजें।',
+  'Do you travel for weddings?': 'क्या आप शादियों के लिए बाहर जाते हैं?',
+  'Yes, across India and abroad. Tell us the place and dates when you ask for a quote so we can plan for them.': 'हाँ, पूरे भारत में और विदेश में भी। कोटेशन माँगते समय जगह और तारीखें बताएँ ताकि हम पहले से योजना बना सकें।',
+  'What can we add to our wedding package?': 'शादी के पैकेज में और क्या जोड़ सकते हैं?',
+  'An album, a highlight or full-length film, reels, a same-day edit, drone, live streaming, an LED screen and a photo booth.': 'एल्बम, हाइलाइट या पूरी फ़िल्म, रील्स, उसी दिन का एडिट, ड्रोन, लाइव स्ट्रीमिंग, LED स्क्रीन और फ़ोटो बूथ।',
+  'When will we get our photos and films?': 'हमें फ़ोटो और फ़िल्में कब मिलेंगी?',
+  'The delivery time is agreed in your package before the shoot, so ask us if you need something by a certain date.': 'डिलीवरी का समय शूट से पहले आपके पैकेज में तय होता है। किसी तारीख तक कुछ चाहिए तो हमें बताएँ।',
+  'Where are you based?': 'आप कहाँ हैं?',
+  'In Visakhapatnam (Vizag), Andhra Pradesh. We also travel across India and abroad.': 'आंध्र प्रदेश के विशाखापत्तनम में। हम पूरे भारत और विदेश में भी जाते हैं।',
 }
 export default dict

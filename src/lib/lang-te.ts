@@ -33,8 +33,8 @@ const dict: Record<string, string> = {
   'Get a quote': 'కోట్ పొందండి', 'Menu': 'మెనూ', 'Chat on WhatsApp': 'వాట్సాప్‌లో మాట్లాడండి', 'Language': 'భాష',
   'Call': 'కాల్', 'Quote': 'కోట్', 'See the work': 'మా పని చూడండి',
   // hero
-  'Weddings of every tradition, in India and abroad, plus events, baby ceremonies, portraits and product shoots. Every glance, told as one story.':
-    'భారతదేశంలో, విదేశాల్లో అన్ని సంప్రదాయాల పెళ్లిళ్లు, వేడుకలు, సీమంతాలు, పోర్ట్రెయిట్‌లు, ప్రోడక్ట్ షూట్‌లు. ప్రతి చూపు, ఒకే కథగా.',
+  'Weddings of every tradition, in Visakhapatnam, across India and abroad, plus events, baby ceremonies, portraits and product shoots. Every glance, told as one story.':
+    'విశాఖపట్నంలో, భారతదేశమంతటా, విదేశాల్లో అన్ని సంప్రదాయాల పెళ్లిళ్లు, వేడుకలు, సీమంతాలు, పోర్ట్రెయిట్‌లు, ప్రోడక్ట్ షూట్‌లు. ప్రతి చూపు, ఒకే కథగా.',
   // Fairy Knots
   'The wedding studio of Foxey Photography, for couples of every faith and tradition, at home or far away, who want every moment remembered.':
     'ఫాక్సీ ఫోటోగ్రఫీ వెడ్డింగ్ స్టూడియో. ఏ మతమైనా, ఏ సంప్రదాయమైనా, ఇక్కడైనా దూరమైనా, ప్రతి క్షణం గుర్తుండాలనుకునే జంటల కోసం.',
@@ -104,5 +104,27 @@ const dict: Record<string, string> = {
   'Step {n} of {t}': 'దశ {n} / {t}', 'Only this step is needed': 'ఈ దశ ఒక్కటే అవసరం', 'Optional, but it helps us quote': 'ఐచ్ఛికం, కానీ కోట్‌కు సహాయపడుతుంది',
   'Next': 'తర్వాత', 'Back': 'వెనక్కి', 'Skip and send now': 'వదిలేసి ఇప్పుడే పంపండి',
   'Please add your name or phone number so we can reach you.': 'మిమ్మల్ని సంప్రదించడానికి మీ పేరు లేదా ఫోన్ నంబర్ ఇవ్వండి.',
+  'Learn more': 'మరింత తెలుసుకోండి',
+  'What we cover': 'మేం కవర్ చేసేవి',
+  'Good to know': 'తెలుసుకోవాల్సినవి',
+  'More pages': 'మరిన్ని పేజీలు',
+  'Wedding guides': 'పెళ్లి గైడ్‌లు',
+  'Wedding photography': 'పెళ్లి ఫోటోగ్రఫీ',
+  'Pre-wedding shoots': 'ప్రీ-వెడ్డింగ్ షూట్‌లు',
+  'Maternity and baby': 'మెటర్నిటీ, బేబీ',
+  'Events': 'ఈవెంట్‌లు',
+  'Product photography': 'ప్రొడక్ట్ ఫోటోగ్రఫీ',
+  'How do I get a price?': 'ధర ఎలా తెలుసుకోవాలి?',
+  'Answer a few questions in the form below, or message us on WhatsApp. We reply with a clear package: coverage, team size and what you receive.': 'కింది ఫారంలో కొన్ని ప్రశ్నలకు జవాబివ్వండి, లేదా వాట్సాప్‌లో మెసేజ్ చేయండి. కవరేజ్, టీమ్ సైజ్, మీకు అందేవి అన్నీ స్పష్టంగా ఉన్న ప్యాకేజీ పంపిస్తాం.',
+  'How do I know if my date is free?': 'మా తేదీ ఖాళీగా ఉందో ఎలా తెలుస్తుంది?',
+  'Choose your date near the top of this page and ask us on WhatsApp, or send it in the quote form.': 'ఈ పేజీ పైభాగంలో మీ తేదీ ఎంచుకుని వాట్సాప్‌లో అడగండి, లేదా కోట్ ఫారంలో పంపండి.',
+  'Do you travel for weddings?': 'పెళ్లిళ్ల కోసం వేరే ఊళ్లకు వస్తారా?',
+  'Yes, across India and abroad. Tell us the place and dates when you ask for a quote so we can plan for them.': 'అవును, భారతదేశమంతటా, విదేశాలకు కూడా. ముందుగానే ప్లాన్ చేసుకునేలా కోట్ అడిగేటప్పుడు స్థలం, తేదీలు చెప్పండి.',
+  'What can we add to our wedding package?': 'మా పెళ్లి ప్యాకేజీలో ఇంకా ఏం చేర్చుకోవచ్చు?',
+  'An album, a highlight or full-length film, reels, a same-day edit, drone, live streaming, an LED screen and a photo booth.': 'ఆల్బమ్, హైలైట్ లేదా పూర్తి నిడివి ఫిల్మ్, రీల్స్, అదే రోజు ఎడిట్, డ్రోన్, లైవ్ స్ట్రీమింగ్, LED స్క్రీన్, ఫోటో బూత్.',
+  'When will we get our photos and films?': 'మా ఫోటోలు, ఫిల్మ్‌లు ఎప్పుడు వస్తాయి?',
+  'The delivery time is agreed in your package before the shoot, so ask us if you need something by a certain date.': 'డెలివరీ సమయం షూట్‌కు ముందే మీ ప్యాకేజీలో నిర్ణయిస్తాం. ఏదైనా ఒక తేదీలోపు కావాలంటే మాకు చెప్పండి.',
+  'Where are you based?': 'మీరు ఎక్కడ ఉన్నారు?',
+  'In Visakhapatnam (Vizag), Andhra Pradesh. We also travel across India and abroad.': 'ఆంధ్రప్రదేశ్‌లోని విశాఖపట్నంలో. భారతదేశమంతటా, విదేశాలకు కూడా వస్తాం.',
 }
 export default dict
