@@ -18,12 +18,7 @@ export function SocialIcon({ kind, className = 'size-5' }: { kind: Kind; classNa
   }
 }
 
-export function FoxLogo({ className = 'size-8' }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 32 32" aria-hidden="true" className={className}>
-      <path d="M4 6l7 6 5-3 5 3 7-6-2 14-10 8-10-8z" fill="#e8553d" />
-      <path d="M11 12l5 6 5-6-5-3z" fill="#f5efe6" />
-      <circle cx="16" cy="21" r="1.6" fill="#0f0c0d" />
-    </svg>
-  )
+/** The Foxey logo, half fox and half camera. Sits next to the name, so it has no alt text. */
+export function FoxLogo({ className = 'h-11 w-auto' }: { className?: string }) {
+  return <img src="/img/logo.svg" width={3243} height={2918} alt="" className={className} />
 }

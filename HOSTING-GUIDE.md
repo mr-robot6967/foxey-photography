@@ -11,7 +11,7 @@ React (Vite + Tailwind CSS) with **coss ui** (buttons, phone menu, tabs, form fi
 Commands (run in this folder in Terminal):
 - `npm install`: first time only.
 - `npm run dev`: preview at http://localhost:5173 while editing.
-- `npm run photos`: run after adding or changing a photo. Makes small copies so phones load fast (needs `brew install webp`).
+- `npm run photos`: run after adding a photo to `photos/` (the large originals, not published). Makes high-quality website copies in every size.
 - `npm run build`: makes the finished site in **`dist`**. Upload the contents of `dist`, or let the host build it
   (build command `npm run build`, output folder `dist`).
 
@@ -20,7 +20,7 @@ Older versions: `backup-react-v1/` (before the December 2026 redesign) and `back
 ## Where to change things
 - Text, services, photos, rituals, films, form options, phone, email and social links: **`src/data.ts`**
 - Page layout: `src/App.tsx`. Sliding portfolio: `src/components/PhotoSlider.tsx`. Big film: the first one in `FILMS`. Enquiry form: `src/components/Enquiry.tsx`. Colours and styles: `src/index.css`
-- Photos: `public/img/`. Anything in `public/` is published as-is.
+- Photos: large originals in `photos/` (only on the studio Mac, not in GitHub), website copies in `public/img/hd/`. Anything in `public/` is published as-is.
 
 The enquiry form opens WhatsApp with the answers filled in. Answers are kept only in the visitor's own browser tab, so a
 refresh doesn't lose them.

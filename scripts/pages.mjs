@@ -22,7 +22,7 @@ const pretty = d => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-GB', { day
 function img(name, alt, attrs = '') {
   const p = photos[name]
   if (!p) throw new Error(`No photo called ${name} in src/photos.json`)
-  return `<img src="/img/${p.file}" srcset="${p.widths.map(w => `/img/sizes/${name}-${w}.webp ${w}w`).join(', ')}" sizes="(min-width: 760px) 724px, 92vw" width="${p.w}" height="${p.h}" alt="${esc(alt)}"${attrs}>`
+  return `<img src="/img/${p.file}" srcset="${p.widths.map(w => `/img/hd/${name}-${w}.webp ${w}w`).join(', ')}" sizes="(min-width: 760px) 724px, 92vw" width="${p.w}" height="${p.h}" alt="${esc(alt)}"${attrs}>`
 }
 const block = b => {
   if (typeof b === 'string') return `<p>${b}</p>`
@@ -30,12 +30,12 @@ const block = b => {
   if (kind === 'h') return `<h2>${a}</h2>`
   if (kind === 'list') return `<ul>${a.map(x => `<li>${x}</li>`).join('')}</ul>`
   if (kind === 'img') return `<figure>${img(a, alt, ' loading="lazy"')}<figcaption>${caption}</figcaption></figure>`
-  if (kind === 'films') return `<div class="films">${a.map(([id, t]) => `<a href="https://youtu.be/${id}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span>▶ ${t}</span></a>`).join('')}</div>`
+  if (kind === 'films') return `<div class="films">${a.map(([id, t]) => `<a href="https://youtu.be/${id}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/${id}/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy"><span>▶ ${t}</span></a>`).join('')}</div>`
   throw new Error(`Unknown block: ${kind}`)
 }
 const coverOf = p => (p.cover
   ? { html: img(...p.cover, ' class="cover" fetchpriority="high"'), url: `${SITE}/img/${photos[p.cover[0]].file}` }
-  : { html: '', url: `https://i.ytimg.com/vi/${p.poster}/hqdefault.jpg` })
+  : { html: '', url: `https://i.ytimg.com/vi/${p.poster}/maxresdefault.jpg` })
 const card = (href, p, meta, text) => `<a class="card" href="${href}">${p.cover ? img(...p.cover, ' loading="lazy"') : ''}<div><span class="meta">${meta}</span><h2>${p.title}</h2><p>${text}</p></div></a>`
 
 function page({ path, p, meta, lead, data, crumbs, after }) {

@@ -10,7 +10,7 @@ export function photo(name: string) {
   if (!p) return { src: `/img/${name}.jpg` }
   return {
     src: `/img/${p.file}`,
-    srcSet: p.widths.map(w => `/img/sizes/${name}-${w}.webp ${w}w`).join(', '),
+    srcSet: p.widths.map(w => `/img/hd/${name}-${w}.webp ${w}w`).join(', '),
     width: p.w,
     height: p.h,
   }

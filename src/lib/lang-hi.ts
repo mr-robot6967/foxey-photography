@@ -28,7 +28,7 @@ const dict: Record<string, string> = {
   'We don’t know that city yet. Try a nearby one, or use your location.': 'यह शहर हमारी सूची में नहीं है। पास का शहर चुनें, या अपनी लोकेशन लें।',
   'The sun doesn’t set that day: light all night.': 'उस दिन सूरज नहीं डूबता: पूरी रात रोशनी।', 'The sun doesn’t rise that day.': 'उस दिन सूरज नहीं उगता।',
   'Choose a date and city to see your light.': 'अपनी रोशनी देखने के लिए तारीख़ और शहर चुनें।',
-  'Weddings': 'शादियाँ', 'Portfolio': 'पोर्टफ़ोलियो', 'Films': 'फ़िल्में', 'Plan': 'प्लान', 'Services': 'सेवाएँ', 'About': 'हमारे बारे में',
+  'Weddings': 'शादियाँ', 'Portfolio': 'पोर्टफ़ोलियो', 'Client pages': 'क्लाइंट पेज', 'Films': 'फ़िल्में', 'Plan': 'प्लान', 'Services': 'सेवाएँ', 'About': 'हमारे बारे में',
   'Get a quote': 'कोटेशन पाएँ', 'Menu': 'मेन्यू', 'Chat on WhatsApp': 'व्हाट्सऐप पर बात करें', 'Language': 'भाषा',
   'Call': 'कॉल', 'Quote': 'कोटेशन', 'See the work': 'हमारा काम देखें',
   'Weddings of every tradition, in Visakhapatnam, across India and abroad, plus events, baby ceremonies, portraits and product shoots. Every glance, told as one story.':

@@ -16,7 +16,7 @@ export const SOCIAL = [
   { kind: 'phone', href: `tel:${PHONE}`, label: 'Call', text: PHONE_PRETTY },
   { kind: 'wa', href: WHATSAPP, label: 'WhatsApp', text: PHONE_PRETTY },
   { kind: 'mail', href: `mailto:${EMAIL}`, label: 'Email', text: EMAIL },
-  { kind: 'ig', href: 'https://instagram.com/foxeyphotography', label: 'Instagram', text: '@foxeyphotography' },
+  { kind: 'ig', href: 'https://instagram.com/foxey_photography', label: 'Instagram', text: '@foxey_photography' },
   { kind: 'ig', href: 'https://instagram.com/fairyknotsbyfoxey', label: 'Instagram · weddings', text: '@fairyknotsbyfoxey' },
   { kind: 'fb', href: 'https://facebook.com/foxeyphotography', label: 'Facebook', text: 'Foxey Photography' },
   { kind: 'yt', href: 'https://youtube.com/@foxeyphotography', label: 'YouTube', text: '@foxeyphotography' },
@@ -33,23 +33,55 @@ export const DIVISIONS: { name: string; type: string; page?: string; text: strin
 
 // The wedding told in order (Fairy Knots section). `at` says which part of the photo to keep when it is cropped.
 export const RITUALS = [
-  { img: 'prewedding-temple', title: 'Pre-wedding', text: 'A shoot before the big day, at a place that means something to you.', at: '42% 50%', alt: 'A couple in traditional clothes smile at each other in front of a white temple' },
-  { img: 'jeelakarra-bellam', title: 'Jeelakarra bellam', text: 'Cumin and jaggery, held to each other’s heads at the muhurtham.', at: '55% 50%', alt: 'The bride smiles as the groom’s hand rests on her head' },
-  { img: 'talambralu', title: 'Talambralu', text: 'Handfuls of rice, and usually a lot of laughing.', at: '50% 35%', alt: 'Bride and groom in yellow share a look over a bowl of rice' },
-  { img: 'saptapadi', title: 'Saptapadi', text: 'Seven steps, taken together.', at: '55% 60%', alt: 'Bride and groom stand together beside the sacred fire' },
-  { img: 'reception-entry', title: 'Reception', text: 'The grand entry, then the evening with everyone you love.', at: '50% 40%', alt: 'The couple walk in under a canopy of flowers' },
+  { img: 'temple-pillars', title: 'Pre-wedding', text: 'A shoot before the big day, at a place that means something to you.', at: '50% 80%', alt: 'A couple sit together between carved stone pillars' },
+  { img: 'shweta-shailesh-smile', title: 'Engagement', text: 'Rings, flowers and both families in one place.', at: '50% 30%', alt: 'Shweta and Shailesh smile at each other on the engagement stage' },
+  { img: 'pink-saree-hills', title: 'On location', text: 'Hills, fields or the sea: we go where your story is.', at: '62% 60%', alt: 'A couple walk across the hills, a pink saree flying behind' },
+  { img: 'sunburst-couple', title: 'Couple portraits', text: 'A few quiet minutes, just the two of you.', at: '50% 30%', alt: 'The sun shines between a couple in embroidered wedding clothes' },
+  { img: 'bonfire', title: 'Evening', text: 'A warm fire, and the day slowing down around you.', at: '68% 30%', alt: 'A couple sit close beside a bonfire at night' },
 ]
 
-// Portfolio photos. Put the photo in public/img, run `npm run photos`, then add a line here.
+// Portfolio photos. Put the large photo in photos/, run `npm run photos`, then add a line here.
 export const PHOTOS = [
-  { img: 'bride-portrait', title: 'Bride', alt: 'A bride in a gold saree and jewellery laughs and looks away' },
-  { img: 'garland', title: 'Garland', alt: 'The bride places a flower garland on the groom' },
-  { img: 'prewedding-beach', title: 'Pre-wedding', alt: 'A couple ride a bicycle through the waves with yellow flowers in the basket' },
-  { img: 'bride-evening', title: 'Bride, evening', alt: 'A bride in an ivory and purple silk saree stands in warm evening light' },
-  { img: 'groom-muhurtham', title: 'Groom', alt: 'The groom sits smiling in ivory and gold during the muhurtham' },
-  { img: 'reception-stage', title: 'Reception', alt: 'The couple seated together on the reception stage in purple and black' },
-  { img: 'bride-gold-saree', title: 'Bride getting ready', alt: 'The bride in a gold saree smiles in a garden before the ceremony' },
-  { img: 'wedding-night-walk', title: 'Wedding night', alt: 'A bride and groom walk hand in hand under strings of lights' },
+  { img: 'pink-saree-hills', title: 'Pre-wedding, hills', alt: 'A couple walk across the hills, a pink saree flying behind' },
+  { img: 'shweta-shailesh', title: 'Shweta and Shailesh', alt: 'Shweta and Shailesh stand close with their foreheads touching' },
+  { img: 'seemantham-laugh', title: 'Seemantham', alt: 'A couple laugh together at the seemantham' },
+  { img: 'hot-air-balloon', title: 'Hot air balloon', alt: 'A couple hold hands in front of a colourful hot air balloon' },
+  { img: 'engagement-flowers', title: 'Engagement', alt: 'A couple stand under an arch of flowers at their engagement' },
+  { img: 'maternity-sunset', title: 'Maternity, sunset', alt: 'An expecting couple on the beach at sunset, a lighthouse behind them' },
+  { img: 'library-window', title: 'At home', alt: 'A couple laugh together in a round seat among bookshelves, in black and white' },
+  { img: 'beach-white', title: 'Pre-wedding, beach', alt: 'A couple in white stand forehead to forehead by the sea' },
+  { img: 'srishti-ship', title: 'Portrait by the ship', alt: 'A woman in a coral dress stands on the rocks below a blue ship' },
+  { img: 'misty-tree', title: 'Misty morning', alt: 'A couple hold each other under a big tree in the mist' },
+  { img: 'sunburst-couple', title: 'Couple portrait', alt: 'The sun shines between a couple in embroidered wedding clothes' },
+  { img: 'seemantham-portrait', title: 'Seemantham portrait', alt: 'Sravani in a red silk saree and green blouse at her seemantham' },
+  { img: 'pine-forest-twirl', title: 'Pine forest', alt: 'A purple gown twirls among tall pines' },
+  { img: 'maternity-garden', title: 'Maternity, garden', alt: 'An expecting couple hold each other in a sunlit garden' },
+  { img: 'srishti-shore', title: 'Portrait at the shore', alt: 'A woman in a coral dress twirls where the waves meet the sand' },
+  { img: 'engagement-roses', title: 'Engagement', alt: 'A couple hold hands in front of a wall of red roses' },
+  { img: 'bonfire', title: 'Bonfire night', alt: 'A couple sit close beside a bonfire at night' },
+  { img: 'seemantham-couple', title: 'Seemantham, together', alt: 'A couple smile at each other on a silver sofa' },
+  { img: 'temple-pillars', title: 'Temple', alt: 'A couple sit together between carved stone pillars' },
+  { img: 'shweta-shailesh-smile', title: 'Engagement stage', alt: 'Shweta and Shailesh smile at each other on the engagement stage' },
+]
+
+// The big photos at the top of the page. The first one opens the page, then the others follow in a random order.
+// Use wide photos with faces in the upper half. `at` is the part kept on phones, `wide` on computers.
+export const HERO_PHOTOS = [
+  { img: 'beach-white', at: '32% 50%', wide: '50% 94%', alt: 'A couple in white stand forehead to forehead by the sea' },
+  { img: 'maternity-sunset', at: '12% 50%', wide: '50% 40%', alt: 'An expecting couple on the beach at sunset, a lighthouse behind them' },
+  { img: 'srishti-shore', at: '35% 50%', wide: '50% 60%', alt: 'A woman in a coral dress twirls where the waves meet the sand' },
+  { img: 'bonfire', at: '72% 50%', wide: '50% 60%', alt: 'A couple sit close beside a bonfire at night' },
+  { img: 'shweta-shailesh-smile', at: '44% 50%', wide: '50% 20%', alt: 'Shweta and Shailesh smile at each other on the engagement stage' },
+  { img: 'pine-forest-twirl', at: '27% 50%', wide: '50% 100%', alt: 'A purple gown twirls among tall pines' },
+]
+
+// Client pages, each on its own address. Leave img empty for a card with only the names.
+export const CLIENTS: { href: string; name: string; kind: string; img: string; at: string }[] = [
+  { href: '/shweta-shailesh/', name: 'Shweta & Shailesh', kind: 'Engagement', img: 'shweta-shailesh', at: '50% 30%' },
+  { href: '/surya-bhargavi/', name: 'Surya & Bhargavi', kind: 'Wedding', img: 'surya-bhargavi', at: '50% 20%' },
+  { href: '/sravani-seemantham/', name: 'Sravani', kind: 'Seemantham', img: 'seemantham-couple', at: '50% 40%' },
+  { href: '/sravani-maternity/', name: 'Waiting for you', kind: 'Sravani’s maternity shoot', img: 'maternity-garden', at: '50% 30%' },
+  { href: '/srishti/', name: 'Srishti', kind: 'Portraits by the sea', img: 'srishti-ship', at: '50% 40%' },
 ]
 
 export const FILMS = [
@@ -95,7 +127,7 @@ export const WHERE = ['In India', 'Outside India']
 export const FLEX = ['Yes, flexible', 'A little', 'Fixed']
 
 // before-and-after pairs for the editing section; it stays hidden until at least one is added.
-// Each name is a photo in public/img (run `npm run photos` after adding them).
+// Each name is a photo in photos/ (run `npm run photos` after adding them).
 export const EDITS: { before: string; after: string; title: string; alt: string }[] = []
 
 // Common questions, shown above the quote form.
