@@ -5,7 +5,7 @@
 export const SERVICES = [
   {
     slug: 'wedding-photography', name: 'Wedding photography and films',
-    title: 'Wedding Photography and Films in Visakhapatnam', cover: ['garland', 'The bride places a flower garland on the groom'],
+    title: 'Wedding Photography and Films in Visakhapatnam', cover: ['engagement-flowers', 'A couple stand under an arch of flowers at their engagement'],
     description: 'Candid and traditional wedding photography, cinematic films, drone and albums by Fairy Knots by Foxey. Telugu, North Indian, church and destination weddings.',
     intro: 'Fairy Knots is the wedding studio of Foxey Photography, based in Visakhapatnam, for couples of every faith and tradition, in India and abroad.',
     ask: 'Hi Foxey Photography! I would like a quote for a wedding. Our date and place:',
@@ -14,7 +14,7 @@ export const SERVICES = [
       'Your wedding may be one morning or a full week. We can cover the engagement, haldi, mehendi, sangeet, pellikuthuru and pellikoduku, the muhurtham, a church or civil ceremony, the reception and the vratham afterwards. Choose only the parts you want.',
       ['h', 'Build the team you need'],
       ['list', ['Traditional photography: posed family and ritual photos', 'Candid photography: natural moments and emotions', 'Traditional videography: full coverage of every ritual', 'Cinematic videography: a highlight film and teaser', 'Drone: photos and video of the venue from the air']],
-      ['img', 'saptapadi', 'Bride and groom stand together beside the sacred fire', 'Saptapadi, the seven steps'],
+      ['img', 'engagement-roses', 'A couple hold hands in front of a wall of red roses', 'An engagement evening'],
       ['h', 'What you can add'],
       ['list', ['Wedding album', 'Highlight film or full-length film', 'Teaser or save the date', 'Instagram reels and same-day edit', 'Live streaming and LED screen at the venue', 'Photo booth']],
       ['h', 'Watch our wedding films'],
@@ -25,14 +25,14 @@ export const SERVICES = [
   },
   {
     slug: 'pre-wedding-shoot', name: 'Pre-wedding shoots',
-    title: 'Pre-Wedding Shoots in Visakhapatnam', cover: ['prewedding-temple', 'A couple in traditional clothes smile at each other in front of a white temple'],
+    title: 'Pre-Wedding Shoots in Visakhapatnam', cover: ['temple-pillars', 'A couple sit together between carved stone pillars'],
     description: 'Pre-wedding photos, cinematic song videos and reels at beaches, temples, palaces, hills or a place that means something to you. By Foxey Photography.',
     intro: 'A shoot before the big day, at a place that means something to you.',
     ask: 'Hi Foxey Photography! I would like a quote for a pre-wedding shoot. Our date and place:',
     body: [
       ['h', 'Choose your setting'],
       'Beach, temple, heritage building or palace, hills and nature, city streets, a studio, or a trip away. If you have not decided, tell us what the two of you enjoy and we can start from there.',
-      ['img', 'prewedding-beach', 'A couple ride a bicycle through the waves with yellow flowers in the basket', 'A pre-wedding shoot at the beach'],
+      ['img', 'beach-white', 'A couple in white stand forehead to forehead by the sea', 'A pre-wedding shoot at the beach'],
       ['h', 'Choose what you take home'],
       ['list', ['Photos: candid, traditional, cinematic, fine art or black and white', 'Video: a cinematic song video, highlight film, teaser or reels', 'Drone photos and video']],
       ['h', 'Why couples do one'],
@@ -97,7 +97,7 @@ export const SERVICES = [
 export const GUIDES = [
   {
     slug: 'telugu-wedding-rituals-photography-guide', date: '2026-12-26', topic: 'Weddings',
-    title: 'Telugu wedding rituals and when to photograph them', cover: ['jeelakarra-bellam', 'The bride smiles as the groom’s hand rests on her head'],
+    title: 'Telugu wedding rituals and when to photograph them', cover: ['engagement-roses', 'A couple hold hands in front of a wall of red roses'],
     description: 'The main rituals of a Telugu wedding, in their usual order, with what to look for in each one so your photographer is ready.',
     body: [
       'A Telugu wedding moves quickly once the muhurtham is near, and some of its best moments last only seconds. This is the usual order, with what to look for in each. Families and regions differ, so check the order with your priest and share it with your photographer.',
@@ -110,7 +110,7 @@ export const GUIDES = [
       '<strong>Jeelakarra bellam.</strong> Cumin and jaggery, held to each other’s heads at the muhurtham. When the curtain between them comes down, they look at each other. It happens once, so keep the space in front of the couple clear.',
       '<strong>Mangalasutra dharana.</strong> The groom ties the mangalasutra. Guests stand up and throw akshatalu, so the photographer needs a place agreed in advance.',
       '<strong>Talambralu.</strong> Handfuls of rice, and usually a lot of laughing. Let it run for as long as you can.',
-      ['img', 'talambralu', 'Bride and groom in yellow share a look over a bowl of rice', 'Talambralu'],
+      ['img', 'sunburst-couple', 'The sun shines between a couple in embroidered wedding clothes', 'Couple portraits'],
       '<strong>Saptapadi.</strong> Seven steps, taken together beside the sacred fire.',
       '<strong>Arundhati nakshatram.</strong> The couple look for the star together. A simple, lovely last frame outdoors.',
       ['h', 'Three things that help most'],
@@ -120,7 +120,7 @@ export const GUIDES = [
   },
   {
     slug: 'what-to-wear-pre-wedding-shoot', date: '2026-12-26', topic: 'Pre-wedding',
-    title: 'What to wear for your pre-wedding shoot', cover: ['prewedding-beach', 'A couple ride a bicycle through the waves with yellow flowers in the basket'],
+    title: 'What to wear for your pre-wedding shoot', cover: ['beach-white', 'A couple in white stand forehead to forehead by the sea'],
     description: 'How to choose colours, fabrics and the number of outfits for a pre-wedding shoot, with ideas for beaches, temples and city streets.',
     body: [
       'The best outfit is one you can walk, sit and laugh in. After that, it comes down to colour, fabric and place.',
@@ -128,7 +128,7 @@ export const GUIDES = [
       'Two identical colours can look like a uniform. Choose one main colour each from the same family, such as ivory with gold or maroon with beige, and let only one of you wear a strong pattern.',
       ['h', 'Dress for the place'],
       ['list', ['Beach: light fabric that moves, in white, yellow or pastels. Expect wet hems.', 'Temple: silk and traditional clothes. Check the dress code and whether photography is allowed.', 'Palace or heritage building: rich, deep colours stand out against stone.', 'Hills and greenery: reds, creams and mustard. Green disappears into the background.', 'City streets: simple, well-fitted clothes and shoes you can walk in.']],
-      ['img', 'prewedding-temple', 'A couple in traditional clothes smile at each other in front of a white temple', 'Traditional clothes against a white temple'],
+      ['img', 'temple-pillars', 'A couple sit together between carved stone pillars', 'Traditional clothes at a carved temple'],
       ['h', 'How many outfits?'],
       'Two suits most shoots: one traditional, one relaxed. Every change uses up time, and the soft light near sunrise and sunset does not last long. Wear the outfit you love most during that light.',
       ['h', 'What to avoid'],
@@ -140,13 +140,13 @@ export const GUIDES = [
   },
   {
     slug: 'wedding-day-photo-timeline', date: '2026-12-26', topic: 'Planning',
-    title: 'How to plan your wedding day timeline for great photos', cover: ['wedding-night-walk', 'A bride and groom walk hand in hand under strings of lights'],
+    title: 'How to plan your wedding day timeline for great photos', cover: ['pink-saree-hills', 'A couple walk across the hills, a pink saree flying behind'],
     description: 'A simple way to plan getting ready, couple portraits, family photos and the reception, so nothing on your wedding day feels rushed.',
     body: [
       'Wedding photos rarely go wrong because of the camera. They go wrong because there was no time. Start from the one thing that cannot move, the muhurtham or ceremony time, and plan outwards from it.',
       ['h', 'Getting ready'],
       'Finish hair and make-up about an hour earlier than you think you need to. That gives you time for portraits, details such as jewellery and invitations, and a few quiet minutes with your parents.',
-      ['img', 'bride-gold-saree', 'The bride in a gold saree smiles in a garden before the ceremony', 'A few minutes outdoors before the ceremony'],
+      ['img', 'sunburst-couple', 'The sun shines between a couple in embroidered wedding clothes', 'A few minutes outdoors for portraits'],
       ['h', 'Couple portraits'],
       'Keep 20 to 30 minutes for just the two of you. Near sunset is best. For a night or early morning muhurtham, use the evening before or the reception. The <a href="/#plan">light planner</a> gives the exact times for your date and city.',
       ['h', 'Family photos'],

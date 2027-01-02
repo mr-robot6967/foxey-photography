@@ -1,17 +1,15 @@
+import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRightIcon } from 'lucide-react'
+import { PHOTOS } from '@/data'
+import { shuffle } from '@/lib/shuffle'
 import { photo } from '@/lib/photo'
 import { SocialIcon } from '@/components/SocialIcon'
 import { useT } from '@/lib/i18n'
 
-const SHOTS: [img: string, alt: string][] = [
-  ['bride-gold-saree', 'A bride in a gold saree smiles in a garden'],
-  ['garland', 'The bride places a garland on the groom'],
-  ['prewedding-beach', 'A couple ride a bicycle through the waves'],
-  ['talambralu', 'Bride and groom share a look over a bowl of rice'],
-  ['reception-stage', 'The couple seated together at the reception'],
-  ['bride-evening', 'A bride in warm evening light'],
-]
-const ACCOUNTS = [['foxeyphotography', 'Foxey Photography'], ['fairyknotsbyfoxey', 'Fairy Knots by Foxey']] as const
+// what shows first; after that six random portfolio photos take their place
+const FIRST = ['pink-saree-hills', 'engagement-flowers', 'sunburst-couple', 'library-window', 'hot-air-balloon', 'srishti-shore']
+  .map(img => PHOTOS.find(p => p.img === img)!)
+const ACCOUNTS = [['foxey_photography', 'Foxey Photography'], ['fairyknotsbyfoxey', 'Fairy Knots by Foxey']] as const
 
 /**
  * A mosaic of photos that leads to Instagram (a swipeable strip on phones). The photos are the site's own,
@@ -19,6 +17,16 @@ const ACCOUNTS = [['foxeyphotography', 'Foxey Photography'], ['fairyknotsbyfoxey
  */
 export default function InstaStrip() {
   const t = useT()
+  const [shots, setShots] = useState(FIRST)
+  const box = useRef<HTMLUListElement>(null)
+  useEffect(() => {
+    const el = box.current
+    if (!el) return
+    // new photos whenever the section is out of sight, so nothing jumps while someone is looking
+    const io = new IntersectionObserver(([e]) => { if (!e.isIntersecting && !el.contains(document.activeElement)) setShots(shuffle(PHOTOS).slice(0, 6)) })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
   return (
     <section aria-labelledby="ig-title" className="band border-t border-line">
       <div className="wrap mb-7 flex flex-wrap items-end justify-between gap-4">
@@ -36,11 +44,11 @@ export default function InstaStrip() {
           ))}
         </div>
       </div>
-      <ul className="insta wrap" tabIndex={0} aria-label={t('Follow along')}>
-        {SHOTS.map(([img, alt], i) => (
+      <ul ref={box} className="insta wrap" tabIndex={0} aria-label={t('Follow along')}>
+        {shots.map(({ img, alt }, i) => (
           <li key={img} className={i === 0 ? 'insta-big' : undefined}>
-            <a href="https://instagram.com/foxeyphotography" target="_blank" rel="noopener" aria-label={`${alt}. See more on Instagram`} className="insta-tile" data-cursor="Follow">
-              <img {...photo(img)} sizes={i === 0 ? '(min-width: 1024px) 40vw, 70vw' : '(min-width: 1024px) 20vw, 42vw'} alt="" loading="lazy" decoding="async" className="develop" />
+            <a href="https://instagram.com/foxey_photography" target="_blank" rel="noopener" aria-label={`${alt}. See more on Instagram`} className="insta-tile" data-cursor="Follow">
+              <img {...photo(img)} sizes={i === 0 ? '(min-width: 1024px) 60vw, 64vw' : '(min-width: 1024px) 30vw, 64vw'} alt="" loading="lazy" decoding="async" className="develop" />
               <span className="insta-icon" aria-hidden="true"><SocialIcon kind="ig" className="size-7" /></span>
             </a>
           </li>

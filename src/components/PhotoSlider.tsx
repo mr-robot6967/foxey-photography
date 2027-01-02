@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { Dialog } from '@base-ui/react/dialog'
 import { ChevronLeftIcon, ChevronRightIcon, PauseIcon, PlayIcon, XIcon } from 'lucide-react'
 import { photo } from '@/lib/photo'
+import { shuffle } from '@/lib/shuffle'
 import { SocialIcon } from '@/components/SocialIcon'
 import { flushSync } from 'react-dom'
 import { flash, morph } from '@/lib/camera'
@@ -13,7 +14,8 @@ const SPEED = 55 // pixels a second
 const COPIES = [0, 1, 2] // the middle one is home, so there is always a full set to swipe to on both sides
 
 /** Photos slide by on their own, stop under the cursor, can be swiped or scrolled, and open large. */
-export default function PhotoSlider({ photos }: { photos: Photo[] }) {
+export default function PhotoSlider({ photos: all }: { photos: Photo[] }) {
+  const [photos, setPhotos] = useState(all)
   const box = useRef<HTMLDivElement>(null)
   const track = useRef<HTMLDivElement>(null)
   const hold = useRef({ hover: false, focus: false, until: 0, open: false, off: false })
@@ -49,6 +51,8 @@ export default function PhotoSlider({ photos }: { photos: Photo[] }) {
     }
     const io = new IntersectionObserver(([e]) => {
       visible = e.isIntersecting
+      // a new random order whenever the strip is out of sight, so each look starts differently
+      if (!visible && !hold.current.open && !el.contains(document.activeElement)) setPhotos(shuffle)
       if (visible && !raf) { last = performance.now(); raf = requestAnimationFrame(tick) }
     })
     io.observe(el)
@@ -84,7 +88,7 @@ export default function PhotoSlider({ photos }: { photos: Photo[] }) {
                 onFocus={e => { if (e.currentTarget.matches(':focus-visible')) hold.current.focus = true }}
                 onBlur={() => { hold.current.focus = false }}>
                 <img {...img} className="develop" width={width} height={height} alt={real ? p.alt : ''} loading="lazy" decoding="async" draggable={false}
-                  sizes={width > height ? '(min-width: 768px) 840px, 130vw' : '(min-width: 768px) 400px, 62vw'} />
+                  sizes={`calc(clamp(300px, 60vh, 580px) * ${(width / height).toFixed(3)})`} />
                 <span className="slide-name">{p.title}</span>
               </button>
             )

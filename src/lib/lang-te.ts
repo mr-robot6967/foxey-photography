@@ -29,7 +29,7 @@ const dict: Record<string, string> = {
   'The sun doesn’t set that day: light all night.': 'ఆ రోజు సూర్యుడు అస్తమించడు: రాత్రంతా వెలుతురు.', 'The sun doesn’t rise that day.': 'ఆ రోజు సూర్యుడు ఉదయించడు.',
   'Choose a date and city to see your light.': 'మీ వెలుతురు చూడటానికి తేదీ, నగరం ఎంచుకోండి.',
   // menu and buttons
-  'Weddings': 'పెళ్లిళ్లు', 'Portfolio': 'పోర్ట్‌ఫోలియో', 'Films': 'ఫిల్మ్స్', 'Plan': 'ప్లాన్', 'Services': 'సేవలు', 'About': 'మా గురించి',
+  'Weddings': 'పెళ్లిళ్లు', 'Portfolio': 'పోర్ట్‌ఫోలియో', 'Client pages': 'క్లయింట్ పేజీలు', 'Films': 'ఫిల్మ్స్', 'Plan': 'ప్లాన్', 'Services': 'సేవలు', 'About': 'మా గురించి',
   'Get a quote': 'కోట్ పొందండి', 'Menu': 'మెనూ', 'Chat on WhatsApp': 'వాట్సాప్‌లో మాట్లాడండి', 'Language': 'భాష',
   'Call': 'కాల్', 'Quote': 'కోట్', 'See the work': 'మా పని చూడండి',
   // hero

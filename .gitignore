@@ -7,3 +7,5 @@ dist
 Icon?
 .claude/worktrees
 .env*
+# large original photos: kept on the studio Mac, never uploaded
+/photos/

@@ -1,137 +1,253 @@
 {
-  "bride-evening": {
-    "file": "bride-evening.jpg",
-    "w": 933,
-    "h": 1400,
-    "widths": [
-      480,
-      800,
-      933
-    ]
-  },
-  "bride-gold-saree": {
-    "file": "bride-gold-saree.jpg",
-    "w": 1400,
-    "h": 933,
+  "beach-white": {
+    "file": "hd/beach-white.jpg",
+    "w": 2048,
+    "h": 1365,
     "widths": [
       480,
       800,
       1200,
-      1400
+      1600,
+      2048
     ]
   },
-  "bride-portrait": {
-    "file": "bride-portrait.jpg",
-    "w": 933,
-    "h": 1400,
-    "widths": [
-      480,
-      800,
-      933
-    ]
-  },
-  "garland": {
-    "file": "garland.jpg",
-    "w": 933,
-    "h": 1400,
-    "widths": [
-      480,
-      800,
-      933
-    ]
-  },
-  "groom-muhurtham": {
-    "file": "groom-muhurtham.jpg",
-    "w": 1051,
-    "h": 1400,
-    "widths": [
-      480,
-      800,
-      1051
-    ]
-  },
-  "jeelakarra-bellam": {
-    "file": "jeelakarra-bellam.jpg",
-    "w": 1400,
-    "h": 933,
+  "bonfire": {
+    "file": "hd/bonfire.jpg",
+    "w": 2048,
+    "h": 1365,
     "widths": [
       480,
       800,
       1200,
-      1400
+      1600,
+      2048
     ]
   },
-  "prewedding-beach": {
-    "file": "prewedding-beach.jpg",
-    "w": 933,
-    "h": 1400,
-    "widths": [
-      480,
-      800,
-      933
-    ]
-  },
-  "prewedding-temple": {
-    "file": "prewedding-temple.jpg",
-    "w": 1400,
-    "h": 933,
+  "engagement-flowers": {
+    "file": "hd/engagement-flowers.jpg",
+    "w": 1365,
+    "h": 2048,
     "widths": [
       480,
       800,
       1200,
-      1400
+      1365
     ]
   },
-  "reception-entry": {
-    "file": "reception-entry.jpg",
-    "w": 1400,
-    "h": 933,
+  "engagement-roses": {
+    "file": "hd/engagement-roses.jpg",
+    "w": 1365,
+    "h": 2048,
     "widths": [
       480,
       800,
       1200,
-      1400
+      1365
     ]
   },
-  "reception-stage": {
-    "file": "reception-stage.jpg",
-    "w": 1051,
-    "h": 1400,
-    "widths": [
-      480,
-      800,
-      1051
-    ]
-  },
-  "saptapadi": {
-    "file": "saptapadi.jpg",
-    "w": 933,
-    "h": 1400,
-    "widths": [
-      480,
-      800,
-      933
-    ]
-  },
-  "talambralu": {
-    "file": "talambralu.jpg",
-    "w": 933,
-    "h": 1400,
-    "widths": [
-      480,
-      800,
-      933
-    ]
-  },
-  "wedding-night-walk": {
-    "file": "wedding-night-walk.jpg",
-    "w": 1900,
-    "h": 1426,
+  "hot-air-balloon": {
+    "file": "hd/hot-air-balloon.jpg",
+    "w": 1365,
+    "h": 2048,
     "widths": [
       480,
       800,
       1200,
-      1900
+      1365
+    ]
+  },
+  "library-window": {
+    "file": "hd/library-window.jpg",
+    "w": 1365,
+    "h": 2048,
+    "widths": [
+      480,
+      800,
+      1200,
+      1365
+    ]
+  },
+  "maternity-garden": {
+    "file": "hd/maternity-garden.jpg",
+    "w": 1920,
+    "h": 2880,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      1920
+    ]
+  },
+  "maternity-sunset": {
+    "file": "hd/maternity-sunset.jpg",
+    "w": 2560,
+    "h": 1707,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2048,
+      2560
+    ]
+  },
+  "misty-tree": {
+    "file": "hd/misty-tree.jpg",
+    "w": 2048,
+    "h": 1365,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2048
+    ]
+  },
+  "pine-forest-twirl": {
+    "file": "hd/pine-forest-twirl.jpg",
+    "w": 2048,
+    "h": 1365,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2048
+    ]
+  },
+  "pink-saree-hills": {
+    "file": "hd/pink-saree-hills.jpg",
+    "w": 2048,
+    "h": 1365,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2048
+    ]
+  },
+  "seemantham-couple": {
+    "file": "hd/seemantham-couple.jpg",
+    "w": 1920,
+    "h": 2880,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      1920
+    ]
+  },
+  "seemantham-laugh": {
+    "file": "hd/seemantham-laugh.jpg",
+    "w": 2560,
+    "h": 1707,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2048,
+      2560
+    ]
+  },
+  "seemantham-portrait": {
+    "file": "hd/seemantham-portrait.jpg",
+    "w": 1920,
+    "h": 2880,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      1920
+    ]
+  },
+  "shweta-shailesh-smile": {
+    "file": "hd/shweta-shailesh-smile.jpg",
+    "w": 2560,
+    "h": 1707,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2048,
+      2560
+    ]
+  },
+  "shweta-shailesh": {
+    "file": "hd/shweta-shailesh.jpg",
+    "w": 1920,
+    "h": 2881,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      1920
+    ]
+  },
+  "srishti-ship": {
+    "file": "hd/srishti-ship.jpg",
+    "w": 1920,
+    "h": 2880,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      1920
+    ]
+  },
+  "srishti-shore": {
+    "file": "hd/srishti-shore.jpg",
+    "w": 2560,
+    "h": 1707,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2048,
+      2560
+    ]
+  },
+  "sunburst-couple": {
+    "file": "hd/sunburst-couple.jpg",
+    "w": 1638,
+    "h": 2048,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      1638
+    ]
+  },
+  "surya-bhargavi": {
+    "file": "hd/surya-bhargavi.jpg",
+    "w": 1365,
+    "h": 2048,
+    "widths": [
+      480,
+      800,
+      1200,
+      1365
+    ]
+  },
+  "temple-pillars": {
+    "file": "hd/temple-pillars.jpg",
+    "w": 2048,
+    "h": 1365,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2048
     ]
   }
 }

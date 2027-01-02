@@ -4,6 +4,7 @@ import SplitText from '@/components/SplitText'
 import AnimatedContent from '@/components/AnimatedContent'
 import AccordionGallery from '@/components/AccordionGallery'
 import SpotlightCard from '@/components/SpotlightCard'
+import ClientPages from '@/components/ClientPages'
 import PhotoSlider from '@/components/PhotoSlider'
 import FilmPreview, { useNear, useRest } from '@/components/FilmPreview'
 import Knot from '@/components/Knot'
@@ -11,6 +12,7 @@ import DateCheck from '@/components/DateCheck'
 import ScrollExpand from '@/components/ScrollExpand'
 import Viewfinder from '@/components/Viewfinder'
 import HeroHud from '@/components/HeroHud'
+import HeroPhotos from '@/components/HeroPhotos'
 import SaveTheDate from '@/components/SaveTheDate'
 import { flash, stackCards } from '@/lib/camera'
 import Magnet from '@/components/Magnet'
@@ -32,7 +34,7 @@ const GoldenHour = lazy(() => import('@/components/GoldenHour'))
 const ScrollVelocity = lazy(() => import('@/components/ScrollVelocity'))
 
 const NAV = [
-  ['#fairy-knots', 'Weddings'], ['#portfolio', 'Portfolio'], ['#films', 'Films'], ['#plan', 'Plan'],
+  ['#fairy-knots', 'Weddings'], ['#portfolio', 'Portfolio'], ['#clients', 'Client pages'], ['#films', 'Films'], ['#plan', 'Plan'],
   ['#services', 'Services'], ['#about', 'About'],
 ]
 // each has its own page, written by scripts/pages.mjs
@@ -105,18 +107,18 @@ function Header() {
     <header ref={bar} className="reading sticky top-0 z-40 border-b border-line bg-bg/97 pt-[env(safe-area-inset-top)] backdrop-blur-md">
       <div className="wrap flex h-16 items-center gap-3">
         <a href="#top" className="flex min-h-11 items-center gap-2.5 no-underline" aria-label="Foxey Photography home">
-          <FoxLogo className="size-8 flex-none" />
+          <FoxLogo className="h-11 w-auto flex-none" />
           <span className="font-heading text-[clamp(20px,5.6vw,24px)] leading-none font-semibold whitespace-nowrap">Foxey Photography</span>
         </a>
-        <nav aria-label="Sections" className="ms-auto hidden gap-5 whitespace-nowrap lg:flex xl:gap-7">
+        <nav aria-label="Sections" className="ms-auto hidden gap-6 whitespace-nowrap xl:flex 2xl:gap-7">
           {NAV.map(([h, label]) => (
             <a key={h} href={h} aria-current={here === h ? 'true' : undefined} className="nav-link">{t(label)}</a>
           ))}
         </nav>
-        <LangSelect className="ms-auto hidden sm:flex lg:ms-4" />
+        <LangSelect className="ms-auto hidden sm:flex xl:ms-4" />
         <Button render={<a href="#contact" />} className={`${solid} hidden! h-11! sm:inline-flex! lg:ms-1`}>{t('Get a quote')}</Button>
         <Sheet open={open} onOpenChange={setOpen} onOpenChangeComplete={afterClose}>
-          <SheetTrigger render={<Button variant="ghost" className="size-12! rounded-full p-0! text-ink! max-sm:ms-auto lg:hidden!" aria-label="Open menu" />}>
+          <SheetTrigger render={<Button variant="ghost" className="size-12! rounded-full p-0! text-ink! max-sm:ms-auto xl:hidden!" aria-label="Open menu" />}>
             <MenuIcon className="size-6!" />
           </SheetTrigger>
           <SheetPopup side="right" className="w-full! max-w-[420px]! overflow-y-auto overscroll-contain bg-bg! pt-[env(safe-area-inset-top)] pe-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)]"
@@ -160,17 +162,18 @@ function Hero() {
   return (
     <section className="hero">
       <div className="hero-photo">
-        {/* phones get a square crop, which is all they show; made from img/wedding-night-walk.jpg */}
+        {/* phones get a square crop, which is all they show; made from photos/beach-white.jpg */}
         <picture>
           {(['avif', 'webp'] as const).flatMap(ext => [
-            <source key={`phone-${ext}`} media="(max-width: 767px)" type={`image/${ext}`} sizes="122vw"
-              srcSet={[640, 960, 1200].map(w => `/img/hero/phone-${w}.${ext} ${w}w`).join(', ')} />,
-            <source key={`wide-${ext}`} type={`image/${ext}`} sizes="100vw"
-              srcSet={[1200, 1900].map(w => `/img/hero/wide-${w}.${ext} ${w}w`).join(', ')} />,
+            <source key={`phone-${ext}`} media="(max-width: 767px)" type={`image/${ext}`} sizes="128vw"
+              srcSet={[640, 960, 1365].map(w => `/img/hero-hd/phone-${w}.${ext} ${w}w`).join(', ')} />,
+            <source key={`wide-${ext}`} type={`image/${ext}`} sizes="max(100vw, 150vh)"
+              srcSet={[1200, 1600, 2048].map(w => `/img/hero-hd/wide-${w}.${ext} ${w}w`).join(', ')} />,
           ])}
-          <img src="/img/wedding-night-walk.jpg" width={1900} height={1426} fetchPriority="high"
-            alt="A bride and groom walk hand in hand under strings of lights on their wedding night" />
+          <img src="/img/hd/beach-white.jpg" width={2048} height={1365} fetchPriority="high"
+            alt="A couple in white stand forehead to forehead by the sea" />
         </picture>
+        <HeroPhotos />
         <div className="lights" aria-hidden="true">
           {LIGHTS.map(([x, y, size, delay]) => <i key={x} style={{ left: `${x}%`, top: `${y}%`, width: size, height: size, animationDelay: `${delay}s` }} />)}
         </div>
@@ -198,7 +201,7 @@ function Rituals() {
       <ul className="strip md:hidden" aria-label="Wedding rituals, in order" tabIndex={0}>
         {RITUALS.map(r => (
           <li key={r.img} className="w-[min(76vw,340px)]">
-            <img {...photo(r.img)} sizes="(min-width: 450px) 340px, 76vw" loading="lazy" decoding="async" alt={r.alt}
+            <img {...photo(r.img)} sizes="(min-width: 450px) 640px, 143vw" loading="lazy" decoding="async" alt={r.alt}
               style={{ objectPosition: r.at }} className="develop aspect-4/5 w-full rounded-md object-cover" />
             <h3 className="mt-3.5 text-[28px] leading-none font-semibold">{r.title}</h3>
             <p className="mt-1.5 text-base text-[#6a4048]">{r.text}</p>
@@ -265,7 +268,7 @@ function FilmCard({ film, onPlay }: { film: Film; onPlay: (f: Film) => void }) {
   return (
     <button type="button" onClick={() => { stop(); onPlay(film) }} {...handlers} aria-label={`Play ${film.t}, ${film.d}`}
       className="film group" data-cursor="Play">
-      <img className="develop" src={`https://i.ytimg.com/vi/${film.id}/hqdefault.jpg`} alt="" loading="lazy" decoding="async" />
+      <img className="develop" src={`https://i.ytimg.com/vi/${film.id}/maxresdefault.jpg`} alt="" loading="lazy" decoding="async" />
       {resting && <FilmPreview id={film.id} />}
       <span className="film-shade" />
       <span className="absolute start-4 bottom-4 end-4 flex items-end gap-3 leading-tight">
@@ -402,6 +405,12 @@ function Page() {
           <AnimatedContent distance={60} duration={0.9}><PhotoSlider photos={PHOTOS} /></AnimatedContent>
         </section>
 
+        {/* ---- client pages ---- */}
+        <section id="clients" className="band border-t border-line">
+          <div className="wrap"><Heading title="Client pages">Every client here has a page of their own. Open one to see all their photos.</Heading></div>
+          <ClientPages />
+        </section>
+
         <BeforeAfter edits={EDITS} />
 
         {/* ---- ceremony names, faster as you scroll faster (React Bits ScrollVelocity) ---- */}
@@ -519,6 +528,7 @@ function Page() {
 
       <footer className="pb-10 text-[15px] text-soft">
         <div className="closing">
+          <div className="wrap"><FoxLogo className="mb-6 h-28 w-auto md:h-40" /></div>
           <p className="wrap text-lg">{t('Your story is next.')}</p>
           <a href="#contact" className="closing-name" aria-label="Get a quote from Foxey Photography">
             <span>Foxey</span> <span>Photography</span>
